@@ -261,7 +261,7 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
     <!-- FAQ (plain answers for search and AI engines) -->
     <Section id="faq" eyebrow="Quick answers" title="Frequently asked">
       <div class="divide-y divide-line border-y border-line">
-        {[...p.faq, { q: `How can I contact ${i.name}?`, a: `Email ${i.email} or message him on LinkedIn.` }].map((f) => (
+        {p.derived.faq.map((f) => (
           <details class="group py-4">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink [&::-webkit-details-marker]:hidden">
               {f.q}

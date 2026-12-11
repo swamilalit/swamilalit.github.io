@@ -34,6 +34,26 @@
     {
       "q": "What does Lalit Swami specialize in?",
       "a": "Recommendation systems, demand forecasting, credit risk modeling, and LLM applications such as RAG, Text-to-SQL and multi-agent systems, along with the MLOps needed to run them in production."
+    },
+    {
+      "q": "Where does Lalit Swami work now?",
+      "a": "Since December 2025 Lalit Swami has been Data Science Lead at SILQ Finance in Dubai, a B2B lending company for SMEs. He runs analytics and risk modeling for a SAR 450M+ lending portfolio across 300+ SMEs."
+    },
+    {
+      "q": "What did Lalit Swami build at Kitopi?",
+      "a": "As Senior Machine Learning Engineer at Kitopi (May 2022 to November 2025), he built a campaign recommendation engine for 500+ Deliveroo brands ($4M+ monthly revenue), demand forecasting for 90+ UAE kitchens ($200K/month less waste), and a Text-to-SQL RAG assistant on Snowflake that cut ad-hoc data requests by 40%."
+    },
+    {
+      "q": "Has Lalit Swami built generative AI and LLM systems?",
+      "a": "Yes. At Kitopi he built a Text-to-SQL assistant using retrieval-augmented generation (RAG) over Snowflake, and a multi-agent conversational recommender for dine-in bookings, restaurant discovery and loyalty, which he presented at KitCon."
+    },
+    {
+      "q": "What credit risk and FinTech work has Lalit Swami done?",
+      "a": "At PayU Finance (LazyPay) he built BNPL credit risk models that whitelisted 30M+ users and an XGBoost collections model (0.83 AUC out-of-time) saving $120K+ a year. At SILQ Finance he builds predictive risk models for early default detection on a B2B lending portfolio."
+    },
+    {
+      "q": "Where did Lalit Swami study?",
+      "a": "He holds a B.Tech in Chemical Engineering from the Indian Institute of Technology (IIT) Delhi (2015–2019), and ranked in the top 0.1% of 1.4M JEE candidates."
     }
   ],
   "highlights": [
@@ -305,48 +325,91 @@
     {
       "name": "RAGforRecruiter",
       "url": "https://github.com/swamilalit/RAGforRecruiter",
+      "topics": [
+        "rag",
+        "llm",
+        "generative-ai",
+        "recruitment"
+      ],
       "kind": "LLM · RAG",
       "text": "Retrieval-augmented generation app that lets recruiters chat with applicants' resumes."
     },
     {
       "name": "TravelReviewSentiment",
       "url": "https://github.com/swamilalit/TravelReviewSentiment",
+      "topics": [
+        "nlp",
+        "sentiment-analysis",
+        "distilbert",
+        "pytorch"
+      ],
       "kind": "NLP · PyTorch",
       "text": "End-to-end sentiment classifier for TripAdvisor reviews, fine-tuned on DistilBERT."
     },
     {
       "name": "TopBitesDiscoverer",
       "url": "https://github.com/swamilalit/TopBitesDiscoverer",
+      "topics": [
+        "recommender-system",
+        "web-app"
+      ],
       "kind": "Recommender",
       "text": "Web app that recommends top-rated dishes from reviews, wishlists and price per person."
     },
     {
       "name": "AcademicScorePredictor",
       "url": "https://github.com/swamilalit/AcademicScorePredictor",
+      "topics": [
+        "machine-learning",
+        "mlops",
+        "hyperparameter-tuning"
+      ],
       "kind": "ML pipeline",
       "text": "Predicts student exam scores, with hyperparameter tuning, model management and deployment."
     },
     {
       "name": "Hand2CursorTech",
       "url": "https://github.com/swamilalit/Hand2CursorTech",
+      "topics": [
+        "computer-vision",
+        "opencv",
+        "mediapipe",
+        "gesture-recognition",
+        "python"
+      ],
       "kind": "Computer vision",
       "text": "Moves the mouse cursor with hand gestures in real time, using OpenCV and MediaPipe."
     },
     {
       "name": "Speech2Math",
       "url": "https://github.com/swamilalit/Speech2Math",
+      "topics": [
+        "speech-recognition",
+        "streamlit",
+        "python"
+      ],
       "kind": "Speech · Streamlit",
       "text": "Turns spoken maths (integrals, derivatives) into symbolic equations, with a Streamlit UI."
     },
     {
       "name": "PastaIQ-TypeDetection",
       "url": "https://github.com/swamilalit/PastaIQ-TypeDetection",
+      "topics": [
+        "deep-learning",
+        "image-classification",
+        "computer-vision"
+      ],
       "kind": "Deep learning",
       "text": "Image classifier that tells pasta types apart."
     },
     {
       "name": "PathfinderRL",
       "url": "https://github.com/swamilalit/PathfinderRL",
+      "topics": [
+        "reinforcement-learning",
+        "q-learning",
+        "sarsa"
+      ],
       "kind": "Reinforcement learning",
       "text": "SARSA and Q-learning agents navigating a grid world while avoiding obstacles."
     }
@@ -599,6 +662,40 @@
   "derived": {
     "page_title": "Lalit Swami | Data Science Lead in Dubai: ML & Generative AI",
     "meta_description": "Data Science Lead in Dubai. 7+ years shipping ML and GenAI systems in FinTech, food tech and ride-hailing. IIT Delhi. Ex-Kitopi, PayU Finance, OLA.",
-    "og_image": "https://swamilalit.github.io/og-card.png"
+    "og_image": "https://swamilalit.github.io/og-card.png",
+    "faq": [
+      {
+        "q": "Who is Lalit Swami?",
+        "a": "Lalit Swami is a Data Science Lead at SILQ Finance in Dubai, UAE, specializing in production machine learning and generative AI. He previously worked at Kitopi, PayU Finance and OLA, and studied at IIT Delhi."
+      },
+      {
+        "q": "What does Lalit Swami specialize in?",
+        "a": "Recommendation systems, demand forecasting, credit risk modeling, and LLM applications such as RAG, Text-to-SQL and multi-agent systems, along with the MLOps needed to run them in production."
+      },
+      {
+        "q": "Where does Lalit Swami work now?",
+        "a": "Since December 2025 Lalit Swami has been Data Science Lead at SILQ Finance in Dubai, a B2B lending company for SMEs. He runs analytics and risk modeling for a SAR 450M+ lending portfolio across 300+ SMEs."
+      },
+      {
+        "q": "What did Lalit Swami build at Kitopi?",
+        "a": "As Senior Machine Learning Engineer at Kitopi (May 2022 to November 2025), he built a campaign recommendation engine for 500+ Deliveroo brands ($4M+ monthly revenue), demand forecasting for 90+ UAE kitchens ($200K/month less waste), and a Text-to-SQL RAG assistant on Snowflake that cut ad-hoc data requests by 40%."
+      },
+      {
+        "q": "Has Lalit Swami built generative AI and LLM systems?",
+        "a": "Yes. At Kitopi he built a Text-to-SQL assistant using retrieval-augmented generation (RAG) over Snowflake, and a multi-agent conversational recommender for dine-in bookings, restaurant discovery and loyalty, which he presented at KitCon."
+      },
+      {
+        "q": "What credit risk and FinTech work has Lalit Swami done?",
+        "a": "At PayU Finance (LazyPay) he built BNPL credit risk models that whitelisted 30M+ users and an XGBoost collections model (0.83 AUC out-of-time) saving $120K+ a year. At SILQ Finance he builds predictive risk models for early default detection on a B2B lending portfolio."
+      },
+      {
+        "q": "Where did Lalit Swami study?",
+        "a": "He holds a B.Tech in Chemical Engineering from the Indian Institute of Technology (IIT) Delhi (2015–2019), and ranked in the top 0.1% of 1.4M JEE candidates."
+      },
+      {
+        "q": "How can I contact Lalit Swami?",
+        "a": "Email lalit.swami@alumni.iitd.ac.in or message him on LinkedIn."
+      }
+    ]
   }
 }

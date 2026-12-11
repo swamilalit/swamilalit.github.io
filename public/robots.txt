@@ -1,20 +1,6 @@
-# Allow all search engines and AI crawlers. Being indexed is the goal.
+# Every search engine and AI crawler may read the whole site: being indexed is the goal.
+# One wildcard rule, so new AI search crawlers are covered without listing them.
 User-agent: *
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://swamilalit.github.io/sitemap.xml

@@ -2,6 +2,8 @@
 
 > Lalit Swami is a Data Science Lead at SILQ Finance in Dubai. Over 7+ years at SILQ, Kitopi, PayU Finance and OLA, he has built production ML and GenAI systems (recommendation engines, demand forecasting, credit risk models, RAG and multi-agent assistants) with measurable business impact. He holds a B.Tech from IIT Delhi.
 
+Last updated: 2026-12-12. Canonical profile: https://swamilalit.github.io/
+
 ## Facts
 - Current role: Data Science Lead, SILQ Finance, Dubai (Dec 2025 – present)
 - Previous roles: Senior Machine Learning Engineer at Kitopi (2022–2025), Senior Data Scientist at PayU Finance (2021–2022), Data Scientist at OLA (2019–2021)
@@ -59,6 +61,41 @@
 - BNPL credit risk models whitelisting 30M+ users, and a collections model (XGBoost, 0.83 AUC) saving $120K+/yr (PayU Finance)
 - Dynamic pricing (+4% conversion, +6% revenue in 7 cities) and OCR onboarding automation ($2M/yr saved) (OLA)
 - Now: analytics and risk modeling for a SAR 450M+ B2B lending portfolio across 300+ SMEs (SILQ Finance)
+
+## Open-source projects
+- [RAGforRecruiter](https://github.com/swamilalit/RAGforRecruiter) (LLM · RAG): Retrieval-augmented generation app that lets recruiters chat with applicants' resumes.
+- [TravelReviewSentiment](https://github.com/swamilalit/TravelReviewSentiment) (NLP · PyTorch): End-to-end sentiment classifier for TripAdvisor reviews, fine-tuned on DistilBERT.
+- [TopBitesDiscoverer](https://github.com/swamilalit/TopBitesDiscoverer) (Recommender): Web app that recommends top-rated dishes from reviews, wishlists and price per person.
+- [AcademicScorePredictor](https://github.com/swamilalit/AcademicScorePredictor) (ML pipeline): Predicts student exam scores, with hyperparameter tuning, model management and deployment.
+- [Hand2CursorTech](https://github.com/swamilalit/Hand2CursorTech) (Computer vision): Moves the mouse cursor with hand gestures in real time, using OpenCV and MediaPipe.
+- [Speech2Math](https://github.com/swamilalit/Speech2Math) (Speech · Streamlit): Turns spoken maths (integrals, derivatives) into symbolic equations, with a Streamlit UI.
+- [PastaIQ-TypeDetection](https://github.com/swamilalit/PastaIQ-TypeDetection) (Deep learning): Image classifier that tells pasta types apart.
+- [PathfinderRL](https://github.com/swamilalit/PathfinderRL) (Reinforcement learning): SARSA and Q-learning agents navigating a grid world while avoiding obstacles.
+
+## Questions and answers
+### Who is Lalit Swami?
+Lalit Swami is a Data Science Lead at SILQ Finance in Dubai, UAE, specializing in production machine learning and generative AI. He previously worked at Kitopi, PayU Finance and OLA, and studied at IIT Delhi.
+
+### What does Lalit Swami specialize in?
+Recommendation systems, demand forecasting, credit risk modeling, and LLM applications such as RAG, Text-to-SQL and multi-agent systems, along with the MLOps needed to run them in production.
+
+### Where does Lalit Swami work now?
+Since December 2025 Lalit Swami has been Data Science Lead at SILQ Finance in Dubai, a B2B lending company for SMEs. He runs analytics and risk modeling for a SAR 450M+ lending portfolio across 300+ SMEs.
+
+### What did Lalit Swami build at Kitopi?
+As Senior Machine Learning Engineer at Kitopi (May 2022 to November 2025), he built a campaign recommendation engine for 500+ Deliveroo brands ($4M+ monthly revenue), demand forecasting for 90+ UAE kitchens ($200K/month less waste), and a Text-to-SQL RAG assistant on Snowflake that cut ad-hoc data requests by 40%.
+
+### Has Lalit Swami built generative AI and LLM systems?
+Yes. At Kitopi he built a Text-to-SQL assistant using retrieval-augmented generation (RAG) over Snowflake, and a multi-agent conversational recommender for dine-in bookings, restaurant discovery and loyalty, which he presented at KitCon.
+
+### What credit risk and FinTech work has Lalit Swami done?
+At PayU Finance (LazyPay) he built BNPL credit risk models that whitelisted 30M+ users and an XGBoost collections model (0.83 AUC out-of-time) saving $120K+ a year. At SILQ Finance he builds predictive risk models for early default detection on a B2B lending portfolio.
+
+### Where did Lalit Swami study?
+He holds a B.Tech in Chemical Engineering from the Indian Institute of Technology (IIT) Delhi (2015–2019), and ranked in the top 0.1% of 1.4M JEE candidates.
+
+### How can I contact Lalit Swami?
+Email lalit.swami@alumni.iitd.ac.in or message him on LinkedIn.
 
 ## Links
 - [Website](https://swamilalit.github.io/)

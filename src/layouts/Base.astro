@@ -4,33 +4,69 @@ import { profile } from '../lib/text';
 
 const { identity: i, bios: b, education: e, skills: s, roles, derived: d } = profile;
 
-// schema.org Person: the main signal for Google and AI answer engines.
+// schema.org graph: WebSite -> ProfilePage -> Person, plus the visible FAQ.
+// Every value here is also visible on the page (Google requires that match).
+const person = `${i.website}#person`;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  dateModified: profile.updated,
-  mainEntity: {
-    '@type': 'Person',
-    '@id': `${i.website}#person`,
-    name: i.name,
-    givenName: i.given_name,
-    familyName: i.family_name,
-    jobTitle: i.title,
-    description: b.one_liner,
-    url: i.website,
-    email: `mailto:${i.email}`,
-    address: { '@type': 'PostalAddress', addressLocality: i.city, addressCountry: i.country_code },
-    worksFor: { '@type': 'Organization', name: roles[0].company },
-    alumniOf: [{ '@type': 'CollegeOrUniversity', name: e.school, sameAs: e.school_wikipedia }],
-    hasOccupation: {
-      '@type': 'Occupation',
-      name: i.title,
-      occupationLocation: { '@type': 'City', name: i.city },
-      skills: s.occupation_skills,
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${i.website}#website`,
+      url: i.website,
+      name: i.name,
+      inLanguage: 'en',
+      publisher: { '@id': person },
     },
-    knowsAbout: s.knows_about,
-    sameAs: [i.linkedin, i.github],
-  },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${i.website}#profilepage`,
+      url: i.website,
+      name: d.page_title,
+      isPartOf: { '@id': `${i.website}#website` },
+      dateModified: profile.updated,
+      inLanguage: 'en',
+      mainEntity: { '@id': person },
+      about: { '@id': person },
+    },
+    {
+      '@type': 'Person',
+      '@id': person,
+      name: i.name,
+      givenName: i.given_name,
+      familyName: i.family_name,
+      jobTitle: i.title,
+      description: b.one_liner,
+      url: i.website,
+      email: `mailto:${i.email}`,
+      address: { '@type': 'PostalAddress', addressLocality: i.city, addressCountry: i.country_code },
+      homeLocation: { '@type': 'City', name: i.city, containedInPlace: { '@type': 'Country', name: i.country } },
+      worksFor: { '@type': 'Organization', name: roles[0].company },
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: e.school, alternateName: e.school_short, sameAs: e.school_wikipedia },
+        ...roles.slice(1).map((r) => ({ '@type': 'Organization', name: r.company, ...(r.company_url ? { sameAs: r.company_url } : {}) })),
+      ],
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: i.title,
+        occupationLocation: { '@type': 'City', name: i.city },
+        skills: s.occupation_skills,
+      },
+      knowsAbout: s.knows_about,
+      knowsLanguage: s.languages.map((l) => l.replace(/\s*\(.*\)$/, '')),
+      sameAs: [i.linkedin, i.github],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${i.website}#faq`,
+      isPartOf: { '@id': `${i.website}#profilepage` },
+      mainEntity: d.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
 };
 ---
 <!doctype html>
@@ -48,6 +84,8 @@ const jsonLd = {
     <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={i.name} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={`${i.name} | ${i.title}, ${i.city}`} />
     <meta property="og:description" content={b.one_liner} />
     <meta property="og:url" content={i.website} />
@@ -58,7 +96,11 @@ const jsonLd = {
     <meta property="profile:first_name" content={i.given_name} />
     <meta property="profile:last_name" content={i.family_name} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${i.name} | ${i.title}, ${i.city}`} />
+    <meta name="twitter:description" content={b.one_liner} />
     <meta name="twitter:image" content={d.og_image} />
+    <link rel="me" href={i.linkedin} />
+    <link rel="me" href={i.github} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
