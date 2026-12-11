@@ -1,0 +1,67 @@
+# Lalit Swami
+
+> Lalit Swami is a Data Science Lead at SILQ Finance in Dubai. Over 7+ years at SILQ, Kitopi, PayU Finance and OLA, he has built production ML and GenAI systems (recommendation engines, demand forecasting, credit risk models, RAG and multi-agent assistants) with measurable business impact. He holds a B.Tech from IIT Delhi.
+
+## Facts
+- Current role: Data Science Lead, SILQ Finance, Dubai (Dec 2025 – present)
+- Previous roles: Senior Machine Learning Engineer at Kitopi (2022–2025), Senior Data Scientist at PayU Finance (2021–2022), Data Scientist at OLA (2019–2021)
+- Education: B.Tech Chemical Engineering, Indian Institute of Technology Delhi (2015–2019)
+- Location: Dubai, United Arab Emirates
+- Specialties: machine learning, generative AI, LLMs, RAG, AI agents, Text-to-SQL, time series forecasting, recommender systems, credit risk modeling, dynamic pricing, MLOps
+
+## Experience
+### Data Science Lead, SILQ Finance (Dec 2025 – Present, Dubai)
+- Strategic Insights: Unified analytics framework across 300+ B2B SMEs; investor-ready reporting on a SAR 450M+ lending portfolio
+- Data Infrastructure: Scalable ETL centralizing diverse data sources, with 99.9% data availability for daily executive decisions
+- Risk Management: Predictive risk models for portfolio health, early default detection and capital allocation
+- Leadership: Technical lead for ML and analytics, guiding 2–3 data team members while staying hands-on
+- Pipelines: Streamlined the data pipelines feeding portfolio and business-health reporting
+- Investor Reporting: Investor-ready presentations on portfolio health, built on the same framework the business uses daily
+
+### Senior Machine Learning Engineer, Kitopi (May 2022 – Nov 2025, Dubai)
+- AI-Driven Marketing: Automated daily campaign recommendation engine for 500+ Deliveroo brands and kitchens: $4M+ monthly revenue, 30%+ YoY ROI growth, 50+ planning hours saved per month
+- Kitchen Demand Forecasting: Time series forecasting for 90+ UAE kitchens, saving $200K/month in waste and $350K/month in stock-out losses
+- Text-to-SQL Automation (RAG): Natural-language querying over Snowflake for business users: 40% fewer ad-hoc data requests
+- Second-Order Retention: Classifier for the probability of a repeat order within 30 days, with decile-based targeting
+- Multi-Agent Conversational Recommender System (MACRS): GenAI multi-agent prototype for dine-in bookings, restaurant discovery and loyalty; presented at KitCon
+- Forecasting rollout: Worked with kitchen stakeholders on feedback-driven improvements after release
+- Retention targeting: Segmented customers by predicted repeat probability and tracked month-over-month decile migration to measure retention campaigns
+- MACRS: Built with a UI for dine-in bookings, discovery and loyalty, aimed at real-time personalisation in the waiter app
+- Sharing the work: Presented GenAI solutions at internal datathons and KitCon
+
+### Senior Data Scientist, PayU Finance (Sep 2021 – May 2022, Gurugram)
+- BNPL Strategy: Whitelisting, credit limit optimization and cross-sell into loan products across 3 initiatives
+- Risk Models: 30M+ users whitelisted; propensity models for 4M+ users on in-house data
+- Cross-Sell Acquisition: Xpress Loan whitelisting from a 128M+ user base, with experiment design
+- Collections Model: XGBoost model predicting BNPL repayment (0.83 AUC out-of-time, 1,000+ features) for 200K+ users a month, saving $120K+ a year
+- Feature Pipelines: 6 batch pipelines for user-level data
+- Collections monitoring: Set up model monitoring for the collections model so its targeting stayed reliable month to month
+- Customer lifetime value: Pre-onboarding CLTV equation combining existing and newly built models
+- Grey-label model: Delinquency probabilities for users onboarded through a partner app, to assess risk before extending credit
+
+### Data Scientist, OLA (Jun 2019 – Sep 2021, Bangalore)
+- Driver Onboarding Automation: Verification of 50+ document types (Australia) with Azure OCR (>90% accuracy, >95% coverage) and a screenshot-detection CNN (96% recall), saving $2M a year
+- Driver Churn Prediction: PySpark + XGBoost models across 7 Indian and 16 international cities (AUC 0.7–0.8); LIME insights for a 50K-driver incentive program
+- Dynamic Pricing: Modeled user price sensitivity: +4% booking conversion, +6% revenue, live in 7 cities
+- Ride Category Preference: Preference model for 200M+ users, feeding weighted fares in the app
+- Onboarding APIs: Served the OCR, regex and CNN checks through Django APIs used in the live onboarding flow
+- Churn infrastructure: Integrated a feature store and S3 pipelines that also powered the A/B tests
+- Pricing: Put user-level peak pricing into production; built peak simulations for autos and cabs and flagged underpriced trips
+- Ride categories: Fare-weighting logic that prioritised high-value rides to grow GMV, with MicroStrategy dashboards to monitor it
+- Customer experience: Ride intent mapping, drop suggestions and effective-supply analysis for cab allocation
+- Web scraping: Scraped 10+ websites for pricing models behind the used-cars and e-commerce launches, and a user premiumness score
+
+## Notable work
+- Campaign recommendation engine for 500+ Deliveroo brands: $4M+ monthly revenue, 30%+ YoY ROI growth (Kitopi)
+- Demand forecasting for 90+ UAE kitchens: $200K/month less waste, $350K/month fewer stock-out losses (Kitopi)
+- Text-to-SQL (RAG) assistant on Snowflake: 40% fewer ad-hoc data requests (Kitopi)
+- Multi-agent conversational recommender (GenAI) for dine-in bookings, restaurant discovery and loyalty (Kitopi)
+- BNPL credit risk models whitelisting 30M+ users, and a collections model (XGBoost, 0.83 AUC) saving $120K+/yr (PayU Finance)
+- Dynamic pricing (+4% conversion, +6% revenue in 7 cities) and OCR onboarding automation ($2M/yr saved) (OLA)
+- Now: analytics and risk modeling for a SAR 450M+ B2B lending portfolio across 300+ SMEs (SILQ Finance)
+
+## Links
+- [Website](https://swamilalit.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/lalit-swami/)
+- [GitHub](https://github.com/swamilalit)
+- Contact: lalit.swami@alumni.iitd.ac.in

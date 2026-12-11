@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import { profile } from '../lib/text';
+
+const { identity: i, bios: b, education: e, skills: s, roles, derived: d } = profile;
+
+// schema.org Person: the main signal for Google and AI answer engines.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  dateModified: profile.updated,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${i.website}#person`,
+    name: i.name,
+    givenName: i.given_name,
+    familyName: i.family_name,
+    jobTitle: i.title,
+    description: b.one_liner,
+    url: i.website,
+    email: `mailto:${i.email}`,
+    address: { '@type': 'PostalAddress', addressLocality: i.city, addressCountry: i.country_code },
+    worksFor: { '@type': 'Organization', name: roles[0].company },
+    alumniOf: [{ '@type': 'CollegeOrUniversity', name: e.school, sameAs: e.school_wikipedia }],
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: i.title,
+      occupationLocation: { '@type': 'City', name: i.city },
+      skills: s.occupation_skills,
+    },
+    knowsAbout: s.knows_about,
+    sameAs: [i.linkedin, i.github],
+  },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{d.page_title}</title>
+    <meta name="description" content={d.meta_description} />
+    <meta name="author" content={i.name} />
+    <link rel="canonical" href={i.website} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={`${i.name} | ${i.title}, ${i.city}`} />
+    <meta property="og:description" content={b.one_liner} />
+    <meta property="og:url" content={i.website} />
+    <meta property="og:image" content={d.og_image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${i.name}, ${i.title}, ${i.city}`} />
+    <meta property="profile:first_name" content={i.given_name} />
+    <meta property="profile:last_name" content={i.family_name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={d.og_image} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Theme before paint: saved choice, else the OS setting -->
+    <script is:inline>
+      const saved = localStorage.getItem('theme');
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2">Skip to content</a>
+    <slot />
+    <script>
+      // Theme toggle
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          const dark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('theme', dark ? 'dark' : 'light');
+        }),
+      );
+      // Printing shows every detail
+      addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+      // Highlight the nav link for the section in view
+      const links = new Map(
+        [...document.querySelectorAll<HTMLAnchorElement>('[data-nav] a[href^="#"]')].map((a) => [a.hash.slice(1), a]),
+      );
+      const seen = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && links.forEach((a, id) => a.toggleAttribute('aria-current', id === e.target.id))),
+        { rootMargin: '-40% 0px -55% 0px' },
+      );
+      links.forEach((_, id) => { const el = document.getElementById(id); if (el) seen.observe(el); });
+    </script>
+  </body>
+</html>
