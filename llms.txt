@@ -8,7 +8,6 @@
 - Education: B.Tech Chemical Engineering, Indian Institute of Technology Delhi (2015–2019)
 - Location: Dubai, United Arab Emirates
 - Specialties: machine learning, generative AI, LLMs, RAG, AI agents, Text-to-SQL, time series forecasting, recommender systems, credit risk modeling, dynamic pricing, MLOps
-- Open to: Lead / Head of Data Science and GenAI leadership roles in the UAE and GCC
 
 ## Notable work
 - Campaign recommendation engine for 500+ delivery brands driving $4M+ monthly revenue (Kitopi)
