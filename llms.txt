@@ -1,0 +1,24 @@
+# Lalit Swami
+
+> Lalit Swami is a Data Science Lead at SILQ Finance in Dubai, UAE, with 7+ years building production machine learning and generative AI systems in FinTech, food tech and ride-hailing. Previously at Kitopi, PayU Finance and OLA. B.Tech, IIT Delhi.
+
+## Facts
+- Current role: Data Science Lead, SILQ Finance, Dubai (Dec 2025 – present)
+- Previous roles: Senior Machine Learning Engineer at Kitopi (2022–2025), Senior Data Scientist at PayU Finance (2021–2022), Data Scientist at OLA (2019–2021)
+- Education: B.Tech Chemical Engineering, Indian Institute of Technology Delhi (2015–2019)
+- Location: Dubai, United Arab Emirates
+- Specialties: machine learning, generative AI, LLMs, RAG, AI agents, Text-to-SQL, time series forecasting, recommender systems, credit risk modeling, dynamic pricing, MLOps
+- Open to: Lead / Head of Data Science and GenAI leadership roles in the UAE and GCC
+
+## Notable work
+- Campaign recommendation engine for 500+ delivery brands driving $4M+ monthly revenue (Kitopi)
+- Demand forecasting for 90+ kitchens saving $200K/month in waste (Kitopi)
+- Text-to-SQL RAG assistant on Snowflake reducing ad-hoc data requests by 40% (Kitopi)
+- BNPL credit risk and collections models covering 30M+ users (PayU Finance)
+- Dynamic pricing (+4% conversion, +6% revenue) and OCR onboarding automation ($2M/yr saved) (OLA)
+
+## Links
+- [Website](https://swamilalit.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/lalit-swami/)
+- [GitHub](https://github.com/swamilalit)
+- Contact: lalit.swami@alumni.iitd.ac.in
