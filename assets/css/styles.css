@@ -658,3 +658,18 @@ a.dotted-link:hover {
     max-width: inherit;
   }
 }
+
+/* Inline SVG icons (replace the Font Awesome JS, which injected this rule) */
+.svg-inline--fa {
+  display: inline-block;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+/* Skill bars start empty and grow on load (see assets/js/main.js) */
+.skills .skillset .level-bar-inner {
+  width: 0;
+  transition: width 0.8s ease;
+}
