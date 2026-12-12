@@ -2,12 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Icon from '../components/Icon.astro';
-import { profile, inline, plain, withMetrics, slug } from '../lib/text';
+import { view as v } from '../lib/profile';
 
-const p = profile;
-const { identity: i, bios: b, education: e, skills: s } = p;
-const now = p.roles[0];
-const current = plain(p.highlights.find((h) => h.text.startsWith('**Now:**'))!.text).replace(/^Now: /, '');
+const { identity: i, hero, education: e } = v;
 const nav = [
   ['experience', 'Experience'],
   ['projects', 'Projects'],
@@ -15,9 +12,8 @@ const nav = [
   ['background', 'Background'],
   ['contact', 'Contact'],
 ];
-const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`;
 ---
-<Base>
+<Base type="ProfilePage" nodes={[{ '@id': `${i.website}#faq`, ...v.schema.faq }]}>
   <!-- Header -->
   <header class="no-print sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-md">
     <div class="mx-auto flex h-14 max-w-5xl items-center gap-6 px-5 sm:px-8">
@@ -40,8 +36,8 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
       <div>
         <p class="eyebrow flex items-center gap-2"><Icon name="pin" class="size-3.5" /> {i.title} · {i.city}, UAE</p>
         <h1 class="mt-5 text-4xl font-semibold tracking-tight text-ink sm:text-6xl">{i.name}</h1>
-        <p class="mt-5 max-w-2xl text-xl leading-snug text-ink sm:text-2xl">{b.linkedin_hook}</p>
-        <p class="mt-5 max-w-2xl text-muted" set:html={inline(b.about)} />
+        <p class="mt-5 max-w-2xl text-xl leading-snug text-ink sm:text-2xl">{hero.hook}</p>
+        <p class="mt-5 max-w-2xl text-muted" set:html={hero.about_html} />
         <div class="no-print mt-8 flex flex-wrap items-center gap-3">
           <a href={`mailto:${i.email}`} class="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper no-underline transition-opacity hover:opacity-85">
             <Icon name="mail" /> Email me
@@ -59,22 +55,22 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
         <div class="flex items-center gap-4">
           <div class="grid size-14 place-items-center rounded-full bg-accent-soft font-semibold text-accent" aria-hidden="true">LS</div>
           <div>
-            <p class="font-medium text-ink">{now.title}</p>
-            <p class="text-sm text-muted">{now.company} · since {now.start}</p>
+            <p class="font-medium text-ink">{hero.role}</p>
+            <p class="text-sm text-muted">{hero.company} · since {hero.since}</p>
           </div>
         </div>
-        <p class="mt-5 text-sm text-muted first-letter:uppercase" set:html={withMetrics(current)} />
+        <p class="mt-5 text-sm text-muted" set:html={hero.focus_html} />
         <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-5 text-sm">
-          <div><dt class="text-muted">Experience</dt><dd class="font-medium text-ink">{i.experience}</dd></div>
-          <div><dt class="text-muted">Education</dt><dd class="font-medium text-ink">{e.school_short}</dd></div>
-          <div class="col-span-2"><dt class="text-muted">Industries</dt><dd class="font-medium text-ink">{i.industries_short.replace(' and ', ', ')}</dd></div>
+          <div><dt class="text-muted">Experience</dt><dd class="font-medium text-ink">{hero.experience}</dd></div>
+          <div><dt class="text-muted">Education</dt><dd class="font-medium text-ink">{hero.education}</dd></div>
+          <div class="col-span-2"><dt class="text-muted">Industries</dt><dd class="font-medium text-ink">{hero.industries}</dd></div>
         </dl>
       </aside>
     </section>
 
     <!-- Impact numbers -->
     <section aria-label="Impact in numbers" class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
-      {p.site.stats.map(([value, label]) => (
+      {v.stats.map(({ value, label }) => (
         <div class="bg-card p-5 sm:p-6">
           <p class="font-mono text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{value}</p>
           <p class="mt-1 text-sm text-muted">{label}</p>
@@ -87,7 +83,7 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
       <p class="eyebrow">How I work</p>
       <h2 id="how-title" class="sr-only">How I work</h2>
       <ol class="mt-6 grid gap-8 md:grid-cols-3">
-        {p.site.principles.map(([head, text], n) => (
+        {v.principles.map(({ head, text }, n) => (
           <li>
             <p class="font-mono text-xs text-muted">0{n + 1}</p>
             <h3 class="mt-2 font-semibold text-ink">{head}</h3>
@@ -101,10 +97,10 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
     <Section id="experience" eyebrow="Experience" title="What I've built, and what it changed"
       intro="Every role in full. The resume version is shorter; this is the complete list, with the numbers behind each project.">
       <ol class="space-y-14">
-        {p.roles.map((r) => (
-          <li id={slug(r.company)} class="grid gap-4 md:grid-cols-[13rem_1fr] md:gap-10">
+        {v.roles.map((r) => (
+          <li id={r.id} class="grid gap-4 md:grid-cols-[13rem_1fr] md:gap-10">
             <div class="md:sticky md:top-24 md:self-start">
-              <p class="font-mono text-xs text-muted">{yearsOf(r)}</p>
+              <p class="font-mono text-xs text-muted">{r.dates}</p>
               <p class="mt-1 text-lg font-semibold text-ink">
                 {r.company_url ? <a href={r.company_url} class="link no-underline hover:underline">{r.company}</a> : r.company}
               </p>
@@ -119,9 +115,9 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
                 </p>
               )}
               <ul class="mt-5 space-y-3">
-                {r.bullets.map(([label, text]) => (
+                {r.bullets.map(({ label, html }) => (
                   <li class="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-accent">
-                    <span class="font-medium text-ink">{label}.</span> <span class="text-muted" set:html={withMetrics(text)} />
+                    <span class="font-medium text-ink">{label}.</span> <span class="text-muted" set:html={html} />
                   </li>
                 ))}
               </ul>
@@ -133,9 +129,9 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
                     <span class="hidden group-open:inline">Show less</span>
                   </summary>
                   <ul class="mt-3 space-y-3">
-                    {r.more.map(([label, text]) => (
+                    {r.more.map(({ label, html }) => (
                       <li class="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-line">
-                        <span class="font-medium text-ink">{label}.</span> <span class="text-muted" set:html={withMetrics(text)} />
+                        <span class="font-medium text-ink">{label}.</span> <span class="text-muted" set:html={html} />
                       </li>
                     ))}
                   </ul>
@@ -154,7 +150,7 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
     <Section id="projects" eyebrow="Side projects" title="Things I build to learn"
       intro="Open-source projects on GitHub, mostly built to try a technique end to end before using it at work.">
       <ul class="grid gap-4 sm:grid-cols-2">
-        {p.projects.map((pr) => (
+        {v.projects.map((pr) => (
           <li>
             <a href={pr.url} class="card group flex h-full flex-col p-5 no-underline transition-colors hover:border-muted">
               <p class="font-mono text-[11px] uppercase tracking-wider text-accent">{pr.kind}</p>
@@ -173,16 +169,12 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
     <!-- Skills -->
     <Section id="skills" eyebrow="Skills" title="Tools I use day to day">
       <dl class="divide-y divide-line border-y border-line">
-        {s.groups.map(([group, items]) => (
+        {v.skills.map(({ group, items }) => (
           <div class="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-10">
             <dt class="font-medium text-ink">{group}</dt>
             <dd class="text-muted">{items}</dd>
           </div>
         ))}
-        <div class="grid gap-1 py-4 sm:grid-cols-[13rem_1fr] sm:gap-10">
-          <dt class="font-medium text-ink">Languages</dt>
-          <dd class="text-muted">{s.languages.join(', ')}</dd>
-        </div>
       </dl>
     </Section>
 
@@ -199,8 +191,8 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
           <p class="mt-5 flex items-start gap-2 border-t border-line pt-5 text-sm">
             <Icon name="book" class="mt-0.5 size-4 shrink-0 text-accent" />
             <span>
-              <a href={e.publication_url} class="link" set:html={inline(e.publication.split(',')[0])} />
-              <span class="text-muted">{e.publication.slice(e.publication.indexOf(','))}</span>
+              <a href={e.publication_url} class="link" set:html={e.publication_html} />
+              <span class="text-muted">, {e.publication_venue}</span>
             </span>
           </p>
         </div>
@@ -208,7 +200,7 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
         <div class="card p-6">
           <h3 class="font-semibold text-ink">Recognition</h3>
           <ul class="mt-4 space-y-3 text-sm">
-            {e.awards.map(([what, where]) => (
+            {v.awards.map(({ what, where }) => (
               <li class="flex items-start gap-3">
                 <Icon name="award" class="mt-0.5 size-4 shrink-0 text-accent" />
                 <span><span class="text-ink">{what}</span> <span class="text-muted">· {where}</span></span>
@@ -220,7 +212,7 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
         <div class="card p-6 lg:col-span-2">
           <h3 class="font-semibold text-ink">Certifications</h3>
           <ul class="mt-4 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
-            {s.certification_links.map(([name, issuer, url]) => (
+            {v.certifications.map(({ name, issuer, url }) => (
               <li>
                 {url ? <a href={url} class="link">{name}</a> : <span class="text-ink">{name}</span>}
                 <span class="block text-muted">{issuer}</span>
@@ -236,7 +228,7 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
       intro="At IIT Delhi I spent as much time running clubs, directing plays and teaching as I did in labs.">
       <div class="grid gap-10 lg:grid-cols-2">
         <ol class="space-y-6">
-          {p.leadership.map((l) => (
+          {v.leadership.map((l) => (
             <li>
               <p class="font-mono text-xs text-muted">{l.years} · {l.org}</p>
               <h3 class="mt-1 font-semibold text-ink">{l.role}</h3>
@@ -247,10 +239,10 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
         <div>
           <h3 class="font-semibold text-ink">Volunteering</h3>
           <ul class="mt-4 space-y-5">
-            {p.volunteering.map((v) => (
+            {v.volunteering.map((vol) => (
               <li class="text-sm">
-                <a href={v.url} class="link font-medium">{v.name}</a>
-                <p class="mt-1 text-muted">{v.text}</p>
+                <a href={vol.url} class="link font-medium">{vol.name}</a>
+                <p class="mt-1 text-muted">{vol.text}</p>
               </li>
             ))}
           </ul>
@@ -261,7 +253,7 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
     <!-- FAQ (plain answers for search and AI engines) -->
     <Section id="faq" eyebrow="Quick answers" title="Frequently asked">
       <div class="divide-y divide-line border-y border-line">
-        {p.derived.faq.map((f) => (
+        {v.faq.map((f) => (
           <details class="group py-4">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink [&::-webkit-details-marker]:hidden">
               {f.q}
@@ -290,7 +282,7 @@ const yearsOf = (r: { start: string; end: string }) => `${r.start} – ${r.end}`
   <footer class="border-t border-line">
     <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:justify-between sm:px-8">
       <p>© {new Date().getFullYear()} {i.name} · {i.city}, {i.country}</p>
-      <p>Built with <a href="https://astro.build" class="link">Astro</a> and Tailwind CSS · <a href="https://github.com/swamilalit/swamilalit.github.io" class="link">Source</a> · Updated {p.updated}</p>
+      <p>Built with <a href="https://astro.build" class="link">Astro</a> and Tailwind CSS · <a href="https://github.com/swamilalit/swamilalit.github.io" class="link">Source</a> · Updated {v.updated}</p>
     </div>
   </footer>
 </Base>

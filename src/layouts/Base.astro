@@ -1,71 +1,60 @@
 ---
+// The page head: every page hands it one descriptor and gets its meta tags,
+// canonical URL, share card and schema.org graph. The Person node is the same on
+// every page (built by scripts/render), so all pages point at one identity.
+// The sitemap is written from the built pages (astro.config.mjs): a page with
+// `noindex` is left out of it.
 import '../styles/global.css';
-import { profile } from '../lib/text';
+import { view } from '../lib/profile';
 
-const { identity: i, bios: b, education: e, skills: s, roles, derived: d } = profile;
+interface Props {
+  /** Path from the site root, e.g. '/' or '/work/credit-risk/'. */
+  path?: string;
+  title?: string;
+  description?: string;
+  /** schema.org type of this page. */
+  type?: 'ProfilePage' | 'WebPage' | 'AboutPage' | 'CollectionPage' | 'Article';
+  /** Extra schema.org nodes about this page (e.g. its FAQ); each is linked to the page. */
+  nodes?: Record<string, unknown>[];
+  /** Keep out of search engines and the sitemap (e.g. the 404 page). */
+  noindex?: boolean;
+}
 
-// schema.org graph: WebSite -> ProfilePage -> Person, plus the visible FAQ.
+const { identity: i, head: h, schema } = view;
+const {
+  path = '/',
+  title = h.title,
+  description = h.description,
+  type = 'WebPage',
+  nodes = [],
+  noindex = false,
+} = Astro.props;
+
+const site = i.website;
+const url = new URL(path, site).href;
+const pageId = `${url}#page`;
+const isProfile = type === 'ProfilePage';
+const shareTitle = isProfile ? h.share_title : title;
+const shareDescription = isProfile ? h.share_description : description;
+
 // Every value here is also visible on the page (Google requires that match).
-const person = `${i.website}#person`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
+    { '@type': 'WebSite', '@id': `${site}#website`, url: site, name: i.name, inLanguage: 'en', publisher: { '@id': schema.person['@id'] } },
     {
-      '@type': 'WebSite',
-      '@id': `${i.website}#website`,
-      url: i.website,
-      name: i.name,
+      '@type': type,
+      '@id': pageId,
+      url,
+      name: title,
+      isPartOf: { '@id': `${site}#website` },
+      dateModified: `${view.updated}T00:00:00+04:00`, // Google wants a full datetime with zone (Dubai, UTC+4)
       inLanguage: 'en',
-      publisher: { '@id': person },
+      ...(isProfile ? { mainEntity: { '@id': schema.person['@id'] } } : {}),
+      about: { '@id': schema.person['@id'] },
     },
-    {
-      '@type': 'ProfilePage',
-      '@id': `${i.website}#profilepage`,
-      url: i.website,
-      name: d.page_title,
-      isPartOf: { '@id': `${i.website}#website` },
-      dateModified: `${profile.updated}T00:00:00+04:00`, // Google wants a full datetime with zone (Dubai, UTC+4)
-      inLanguage: 'en',
-      mainEntity: { '@id': person },
-      about: { '@id': person },
-    },
-    {
-      '@type': 'Person',
-      '@id': person,
-      name: i.name,
-      givenName: i.given_name,
-      familyName: i.family_name,
-      jobTitle: i.title,
-      description: b.one_liner,
-      url: i.website,
-      email: `mailto:${i.email}`,
-      address: { '@type': 'PostalAddress', addressLocality: i.city, addressCountry: i.country_code },
-      homeLocation: { '@type': 'City', name: i.city, containedInPlace: { '@type': 'Country', name: i.country } },
-      worksFor: { '@type': 'Organization', name: roles[0].company },
-      alumniOf: [
-        { '@type': 'CollegeOrUniversity', name: e.school, alternateName: e.school_short, sameAs: e.school_wikipedia },
-        ...roles.slice(1).map((r) => ({ '@type': 'Organization', name: r.company, ...(r.company_url ? { sameAs: r.company_url } : {}) })),
-      ],
-      hasOccupation: {
-        '@type': 'Occupation',
-        name: i.title,
-        occupationLocation: { '@type': 'City', name: i.city },
-        skills: s.occupation_skills,
-      },
-      knowsAbout: s.knows_about,
-      knowsLanguage: s.languages.map((l) => l.replace(/\s*\(.*\)$/, '')),
-      sameAs: [i.linkedin, i.github],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${i.website}#faq`,
-      isPartOf: { '@id': `${i.website}#profilepage` },
-      mainEntity: d.faq.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    },
+    schema.person,
+    ...nodes.map((n, k) => ({ '@id': `${url}#node-${k + 1}`, ...n, isPartOf: { '@id': pageId } })),
   ],
 };
 ---
@@ -74,32 +63,32 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{d.page_title}</title>
-    <meta name="description" content={d.meta_description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="author" content={i.name} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <meta name="google-site-verification" content="xoSdLeCj6Pt2LfeixnSCKs9psk5Veq0AitPvujb5kU8" />
-    <link rel="canonical" href={i.website} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)" />
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={isProfile ? 'profile' : 'website'} />
     <meta property="og:site_name" content={i.name} />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content={`${i.name} | ${i.title}, ${i.city}`} />
-    <meta property="og:description" content={b.one_liner} />
-    <meta property="og:url" content={i.website} />
-    <meta property="og:image" content={d.og_image} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={shareDescription} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={h.share_image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${i.name}, ${i.title}, ${i.city}`} />
-    <meta property="profile:first_name" content={i.given_name} />
-    <meta property="profile:last_name" content={i.family_name} />
+    <meta property="og:image:alt" content={h.share_title.replace(' | ', ', ')} />
+    {isProfile && <meta property="profile:first_name" content={h.given_name} />}
+    {isProfile && <meta property="profile:last_name" content={h.family_name} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${i.name} | ${i.title}, ${i.city}`} />
-    <meta name="twitter:description" content={b.one_liner} />
-    <meta name="twitter:image" content={d.og_image} />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={shareDescription} />
+    <meta name="twitter:image" content={h.share_image} />
     <link rel="me" href={i.linkedin} />
     <link rel="me" href={i.github} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile" />

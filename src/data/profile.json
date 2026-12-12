@@ -2,132 +2,264 @@
   "updated": "2026-12-12",
   "identity": {
     "name": "Lalit Swami",
-    "given_name": "Lalit",
-    "family_name": "Swami",
     "title": "Data Science Lead",
     "city": "Dubai",
     "country": "United Arab Emirates",
-    "country_code": "AE",
     "email": "lalit.swami@alumni.iitd.ac.in",
     "linkedin": "https://www.linkedin.com/in/lalit-swami/",
     "github": "https://github.com/swamilalit",
-    "website": "https://swamilalit.github.io/",
+    "website": "https://swamilalit.github.io/"
+  },
+  "head": {
+    "title": "Lalit Swami | Data Science Lead in Dubai: ML & Generative AI",
+    "description": "Data Science Lead in Dubai. 7+ years shipping ML and GenAI systems in FinTech, food tech and ride-hailing. IIT Delhi. Ex-Kitopi, PayU Finance, OLA.",
+    "share_title": "Lalit Swami | Data Science Lead, Dubai",
+    "share_description": "Data Science Lead in Dubai. 7+ years shipping ML and GenAI systems in FinTech, food tech and ride-hailing. IIT Delhi.",
+    "share_image": "https://swamilalit.github.io/og-card.png",
+    "given_name": "Lalit",
+    "family_name": "Swami"
+  },
+  "schema": {
+    "person": {
+      "@type": "Person",
+      "@id": "https://swamilalit.github.io/#person",
+      "name": "Lalit Swami",
+      "givenName": "Lalit",
+      "familyName": "Swami",
+      "jobTitle": "Data Science Lead",
+      "description": "Data Science Lead in Dubai. 7+ years shipping ML and GenAI systems in FinTech, food tech and ride-hailing. IIT Delhi.",
+      "url": "https://swamilalit.github.io/",
+      "email": "mailto:lalit.swami@alumni.iitd.ac.in",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dubai",
+        "addressCountry": "AE"
+      },
+      "homeLocation": {
+        "@type": "City",
+        "name": "Dubai",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "United Arab Emirates"
+        }
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "SILQ Finance"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Indian Institute of Technology Delhi",
+          "alternateName": "IIT Delhi",
+          "sameAs": "https://en.wikipedia.org/wiki/IIT_Delhi"
+        },
+        {
+          "@type": "Organization",
+          "name": "Kitopi",
+          "sameAs": "https://www.linkedin.com/company/kitopi/"
+        },
+        {
+          "@type": "Organization",
+          "name": "PayU Finance",
+          "sameAs": "https://www.linkedin.com/company/payu/"
+        },
+        {
+          "@type": "Organization",
+          "name": "OLA",
+          "sameAs": "https://www.linkedin.com/company/olacabs-com/"
+        }
+      ],
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Data Science Lead",
+        "occupationLocation": {
+          "@type": "City",
+          "name": "Dubai"
+        },
+        "skills": "Machine Learning, Generative AI, Large Language Models, RAG, AI Agents, Time Series Forecasting, Recommender Systems, Credit Risk Modeling, MLOps, Python, SQL, PySpark"
+      },
+      "knowsAbout": [
+        "Machine Learning",
+        "Data Science",
+        "Generative AI",
+        "Large Language Models",
+        "Retrieval-Augmented Generation",
+        "AI Agents",
+        "Text-to-SQL",
+        "Time Series Forecasting",
+        "Recommender Systems",
+        "Credit Risk Modeling",
+        "Dynamic Pricing",
+        "MLOps",
+        "Python",
+        "PySpark",
+        "Snowflake",
+        "LangChain",
+        "LangGraph",
+        "AWS SageMaker"
+      ],
+      "knowsLanguage": [
+        "English",
+        "Hindi",
+        "Marwari",
+        "Spanish"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/lalit-swami/",
+        "https://github.com/swamilalit"
+      ]
+    },
+    "faq": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who is Lalit Swami?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lalit Swami is a Data Science Lead at SILQ Finance in Dubai, UAE, specializing in production machine learning and generative AI. He previously worked at Kitopi, PayU Finance and OLA, and studied at IIT Delhi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Lalit Swami specialize in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Recommendation systems, demand forecasting, credit risk modeling, and LLM applications such as RAG, Text-to-SQL and multi-agent systems, along with the MLOps needed to run them in production."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does Lalit Swami work now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Since December 2025 Lalit Swami has been Data Science Lead at SILQ Finance in Dubai, a B2B lending company for SMEs. He runs analytics and risk modeling for a SAR 450M+ lending portfolio across 300+ SMEs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What did Lalit Swami build at Kitopi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As Senior Machine Learning Engineer at Kitopi (May 2022 to November 2025), he built a campaign recommendation engine for 500+ Deliveroo brands ($4M+ monthly revenue), demand forecasting for 90+ UAE kitchens ($200K/month less waste), and a Text-to-SQL RAG assistant on Snowflake that cut ad-hoc data requests by 40%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Has Lalit Swami built generative AI and LLM systems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. At Kitopi he built a Text-to-SQL assistant using retrieval-augmented generation (RAG) over Snowflake, and a multi-agent conversational recommender for dine-in bookings, restaurant discovery and loyalty, which he presented at KitCon."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What credit risk and FinTech work has Lalit Swami done?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At PayU Finance (LazyPay) he built BNPL credit risk models that whitelisted 30M+ users and an XGBoost collections model (0.83 AUC out-of-time) saving $120K+ a year. At SILQ Finance he builds predictive risk models for early default detection on a B2B lending portfolio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where did Lalit Swami study?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "He holds a B.Tech in Chemical Engineering from the Indian Institute of Technology (IIT) Delhi (2015–2019), and ranked in the top 0.1% of 1.4M JEE candidates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I contact Lalit Swami?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email lalit.swami@alumni.iitd.ac.in or message him on LinkedIn."
+          }
+        }
+      ]
+    }
+  },
+  "hero": {
+    "hook": "I build machine learning and GenAI systems (LLMs, RAG, AI agents, forecasting, credit risk models) that move business numbers, and I stay hands-on from first prototype to production.",
+    "about_html": "I'm a <strong>Data Science Lead at SILQ Finance in Dubai</strong> with <strong>7+ years</strong> of experience taking machine learning and generative AI from prototype to production across FinTech, food tech (F&amp;B), e-commerce and ride-hailing, at SILQ Finance, Kitopi, PayU Finance and OLA. I'm the technical lead for ML and analytics, guiding 2–3 data team members while staying hands-on. IIT Delhi graduate.",
+    "role": "Data Science Lead",
+    "company": "SILQ Finance",
+    "since": "Dec 2025",
+    "focus_html": "Analytics and risk modeling for a <span class=\"metric\">SAR 450M+</span> B2B lending portfolio across <span class=\"metric\">300+</span> SMEs",
     "experience": "7+ years",
-    "experience_since": "Jun 2019",
-    "domains": "FinTech, Banking/Lending, Food & Beverage (cloud kitchens), E-commerce, RideTech",
-    "industries_short": "FinTech, food tech and ride-hailing"
+    "education": "IIT Delhi",
+    "industries": "FinTech, food tech, ride-hailing"
   },
-  "bios": {
-    "one_liner": "Data Science Lead in Dubai. 7+ years shipping ML and GenAI systems in FinTech, food tech and ride-hailing. IIT Delhi.",
-    "short": "Lalit Swami is a Data Science Lead at SILQ Finance in Dubai. Over 7+ years at SILQ, Kitopi, PayU Finance and OLA, he has built production ML and GenAI systems (recommendation engines, demand forecasting, credit risk models, RAG and multi-agent assistants) with measurable business impact. He holds a B.Tech from IIT Delhi.",
-    "medium": "Lalit Swami is a Data Science Lead based in Dubai with 7+ years of experience taking machine learning and generative AI from prototype to production. At SILQ Finance he leads analytics and risk modeling for a SAR 450M+ B2B lending portfolio. At Kitopi he built a campaign recommendation engine driving $4M+ in monthly revenue across 500+ brands, demand forecasting for 90+ kitchens, and a Text-to-SQL RAG assistant on Snowflake. Before that he built BNPL credit and collections models at PayU Finance and pricing, churn and OCR systems at OLA. He studied at IIT Delhi.",
-    "about": "I'm a **Data Science Lead at SILQ Finance in Dubai** with **7+ years** of experience taking machine learning and generative AI from prototype to production across FinTech, food tech (F&B), e-commerce and ride-hailing, at SILQ Finance, Kitopi, PayU Finance and OLA. I'm the technical lead for ML and analytics, guiding 2–3 data team members while staying hands-on. IIT Delhi graduate.",
-    "leadership": "Technical lead for ML and analytics, guiding 2–3 data team members while staying hands-on.",
-    "linkedin_hook": "I build machine learning and GenAI systems (LLMs, RAG, AI agents, forecasting, credit risk models) that move business numbers, and I stay hands-on from first prototype to production.",
-    "toolkit": "Python, SQL, PySpark · XGBoost, LightGBM, PyTorch · LangChain, LangGraph, LlamaIndex, RAG, AI agents · MLflow, Airflow, Docker, Kubernetes, AWS SageMaker · Snowflake, dbt"
-  },
-  "faq": [
+  "stats": [
     {
-      "q": "Who is Lalit Swami?",
-      "a": "Lalit Swami is a Data Science Lead at SILQ Finance in Dubai, UAE, specializing in production machine learning and generative AI. He previously worked at Kitopi, PayU Finance and OLA, and studied at IIT Delhi."
+      "value": "$4M+",
+      "label": "monthly revenue from a campaign engine I built"
     },
     {
-      "q": "What does Lalit Swami specialize in?",
-      "a": "Recommendation systems, demand forecasting, credit risk modeling, and LLM applications such as RAG, Text-to-SQL and multi-agent systems, along with the MLOps needed to run them in production."
+      "value": "30M+",
+      "label": "users whitelisted by my credit models"
     },
     {
-      "q": "Where does Lalit Swami work now?",
-      "a": "Since December 2025 Lalit Swami has been Data Science Lead at SILQ Finance in Dubai, a B2B lending company for SMEs. He runs analytics and risk modeling for a SAR 450M+ lending portfolio across 300+ SMEs."
+      "value": "$2M",
+      "label": "a year saved by onboarding automation"
     },
     {
-      "q": "What did Lalit Swami build at Kitopi?",
-      "a": "As Senior Machine Learning Engineer at Kitopi (May 2022 to November 2025), he built a campaign recommendation engine for 500+ Deliveroo brands ($4M+ monthly revenue), demand forecasting for 90+ UAE kitchens ($200K/month less waste), and a Text-to-SQL RAG assistant on Snowflake that cut ad-hoc data requests by 40%."
-    },
-    {
-      "q": "Has Lalit Swami built generative AI and LLM systems?",
-      "a": "Yes. At Kitopi he built a Text-to-SQL assistant using retrieval-augmented generation (RAG) over Snowflake, and a multi-agent conversational recommender for dine-in bookings, restaurant discovery and loyalty, which he presented at KitCon."
-    },
-    {
-      "q": "What credit risk and FinTech work has Lalit Swami done?",
-      "a": "At PayU Finance (LazyPay) he built BNPL credit risk models that whitelisted 30M+ users and an XGBoost collections model (0.83 AUC out-of-time) saving $120K+ a year. At SILQ Finance he builds predictive risk models for early default detection on a B2B lending portfolio."
-    },
-    {
-      "q": "Where did Lalit Swami study?",
-      "a": "He holds a B.Tech in Chemical Engineering from the Indian Institute of Technology (IIT) Delhi (2015–2019), and ranked in the top 0.1% of 1.4M JEE candidates."
+      "value": "7+",
+      "label": "years shipping ML to production"
     }
   ],
-  "highlights": [
+  "principles": [
     {
-      "emoji": "📈",
-      "text": "**Campaign recommendation engine** for 500+ Deliveroo brands: **$4M+ monthly revenue**, 30%+ YoY ROI growth",
-      "company": "Kitopi"
+      "head": "Start from a number the business already tracks",
+      "text": "Revenue, food waste, approvals, repayments, churn. Every project below is tied to one, and judged by it."
     },
     {
-      "emoji": "🍳",
-      "text": "**Demand forecasting** for 90+ UAE kitchens: **$200K/month** less waste, $350K/month fewer stock-out losses",
-      "company": "Kitopi"
+      "head": "Ship it, then keep it running",
+      "text": "Daily campaign engines, forecasts used by kitchens, pricing live in 7 cities, monitored credit models. Production is where the value is."
     },
     {
-      "emoji": "💬",
-      "text": "**Text-to-SQL (RAG)** assistant on Snowflake: **40% fewer** ad-hoc data requests",
-      "company": "Kitopi"
-    },
-    {
-      "emoji": "🤖",
-      "text": "**Multi-agent conversational recommender** (GenAI) for dine-in bookings, restaurant discovery and loyalty",
-      "company": "Kitopi"
-    },
-    {
-      "emoji": "💳",
-      "text": "**BNPL credit risk models** whitelisting **30M+ users**, and a collections model (XGBoost, 0.83 AUC) saving $120K+/yr",
-      "company": "PayU Finance"
-    },
-    {
-      "emoji": "🚕",
-      "text": "**Dynamic pricing** (+4% conversion, +6% revenue in 7 cities) and **OCR onboarding automation** ($2M/yr saved)",
-      "company": "OLA"
-    },
-    {
-      "emoji": "🏦",
-      "text": "**Now:** analytics and risk modeling for a **SAR 450M+** B2B lending portfolio across 300+ SMEs",
-      "company": "SILQ Finance"
+      "head": "Lead while building",
+      "text": "I'm the technical lead for ML and analytics, guiding 2–3 data team members, and I still write the code."
     }
   ],
   "roles": [
     {
-      "title": "Data Science Lead",
+      "id": "silq-finance",
       "company": "SILQ Finance",
+      "company_url": "",
       "city": "Dubai",
-      "start": "Dec 2025",
-      "end": "Present",
+      "title": "Data Science Lead",
+      "dates": "Dec 2025 – Present",
       "summary": "B2B lending for SMEs. I run analytics and risk modeling for the lending portfolio, and lead the ML and analytics work technically.",
+      "recognition": "",
       "bullets": [
-        [
-          "Strategic Insights",
-          "Unified analytics framework across 300+ B2B SMEs; investor-ready reporting on a SAR 450M+ lending portfolio"
-        ],
-        [
-          "Data Infrastructure",
-          "Scalable ETL centralizing diverse data sources, with 99.9% data availability for daily executive decisions"
-        ],
-        [
-          "Risk Management",
-          "Predictive risk models for portfolio health, early default detection and capital allocation"
-        ],
-        [
-          "Leadership",
-          "Technical lead for ML and analytics, guiding 2–3 data team members while staying hands-on"
-        ]
+        {
+          "label": "Strategic Insights",
+          "html": "Unified analytics framework across <span class=\"metric\">300+</span> B2B SMEs; investor-ready reporting on a <span class=\"metric\">SAR 450M+</span> lending portfolio"
+        },
+        {
+          "label": "Data Infrastructure",
+          "html": "Scalable ETL centralizing diverse data sources, with <span class=\"metric\">99.9%</span> data availability for daily executive decisions"
+        },
+        {
+          "label": "Risk Management",
+          "html": "Predictive risk models for portfolio health, early default detection and capital allocation"
+        },
+        {
+          "label": "Leadership",
+          "html": "Technical lead for ML and analytics, guiding 2–3 data team members while staying hands-on"
+        }
       ],
       "more": [
-        [
-          "Pipelines",
-          "Streamlined the data pipelines feeding portfolio and business-health reporting"
-        ],
-        [
-          "Investor Reporting",
-          "Investor-ready presentations on portfolio health, built on the same framework the business uses daily"
-        ]
+        {
+          "label": "Pipelines",
+          "html": "Streamlined the data pipelines feeding portfolio and business-health reporting"
+        },
+        {
+          "label": "Investor Reporting",
+          "html": "Investor-ready presentations on portfolio health, built on the same framework the business uses daily"
+        }
       ],
       "stack": [
         "Python",
@@ -139,54 +271,54 @@
       ]
     },
     {
-      "title": "Senior Machine Learning Engineer",
+      "id": "kitopi",
       "company": "Kitopi",
       "company_url": "https://www.linkedin.com/company/kitopi/",
       "city": "Dubai",
-      "start": "May 2022",
-      "end": "Nov 2025",
+      "title": "Senior Machine Learning Engineer",
+      "dates": "May 2022 – Nov 2025",
       "summary": "Cloud kitchens in Dubai. I built the ML behind marketing, demand forecasting and retention, and the GenAI tools for business users.",
+      "recognition": "Featured 3x in the Kitopi Tech Newsletter",
       "bullets": [
-        [
-          "AI-Driven Marketing",
-          "Automated daily campaign recommendation engine for 500+ Deliveroo brands and kitchens: $4M+ monthly revenue, 30%+ YoY ROI growth, 50+ planning hours saved per month"
-        ],
-        [
-          "Kitchen Demand Forecasting",
-          "Time series forecasting for 90+ UAE kitchens, saving $200K/month in waste and $350K/month in stock-out losses"
-        ],
-        [
-          "Text-to-SQL Automation (RAG)",
-          "Natural-language querying over Snowflake for business users: 40% fewer ad-hoc data requests"
-        ],
-        [
-          "Second-Order Retention",
-          "Classifier for the probability of a repeat order within 30 days, with decile-based targeting"
-        ],
-        [
-          "Multi-Agent Conversational Recommender System (MACRS)",
-          "GenAI multi-agent prototype for dine-in bookings, restaurant discovery and loyalty; presented at KitCon"
-        ]
+        {
+          "label": "AI-Driven Marketing",
+          "html": "Automated daily campaign recommendation engine for <span class=\"metric\">500+</span> Deliveroo brands and kitchens: <span class=\"metric\">$4M+</span> monthly revenue, <span class=\"metric\">30%+</span> YoY ROI growth, <span class=\"metric\">50+</span> planning hours saved per month"
+        },
+        {
+          "label": "Kitchen Demand Forecasting",
+          "html": "Time series forecasting for <span class=\"metric\">90+</span> UAE kitchens, saving <span class=\"metric\">$200K/month</span> in waste and <span class=\"metric\">$350K/month</span> in stock-out losses"
+        },
+        {
+          "label": "Text-to-SQL Automation (RAG)",
+          "html": "Natural-language querying over Snowflake for business users: <span class=\"metric\">40%</span> fewer ad-hoc data requests"
+        },
+        {
+          "label": "Second-Order Retention",
+          "html": "Classifier for the probability of a repeat order within 30 days, with decile-based targeting"
+        },
+        {
+          "label": "Multi-Agent Conversational Recommender System (MACRS)",
+          "html": "GenAI multi-agent prototype for dine-in bookings, restaurant discovery and loyalty; presented at KitCon"
+        }
       ],
       "more": [
-        [
-          "Forecasting rollout",
-          "Worked with kitchen stakeholders on feedback-driven improvements after release"
-        ],
-        [
-          "Retention targeting",
-          "Segmented customers by predicted repeat probability and tracked month-over-month decile migration to measure retention campaigns"
-        ],
-        [
-          "MACRS",
-          "Built with a UI for dine-in bookings, discovery and loyalty, aimed at real-time personalisation in the waiter app"
-        ],
-        [
-          "Sharing the work",
-          "Presented GenAI solutions at internal datathons and KitCon"
-        ]
+        {
+          "label": "Forecasting rollout",
+          "html": "Worked with kitchen stakeholders on feedback-driven improvements after release"
+        },
+        {
+          "label": "Retention targeting",
+          "html": "Segmented customers by predicted repeat probability and tracked month-over-month decile migration to measure retention campaigns"
+        },
+        {
+          "label": "MACRS",
+          "html": "Built with a UI for dine-in bookings, discovery and loyalty, aimed at real-time personalisation in the waiter app"
+        },
+        {
+          "label": "Sharing the work",
+          "html": "Presented GenAI solutions at internal datathons and KitCon"
+        }
       ],
-      "recognition": "Featured 3x in the Kitopi Tech Newsletter",
       "stack": [
         "Python",
         "Snowflake",
@@ -201,50 +333,50 @@
       ]
     },
     {
-      "title": "Senior Data Scientist",
+      "id": "payu-finance",
       "company": "PayU Finance",
       "company_url": "https://www.linkedin.com/company/payu/",
       "city": "Gurugram",
-      "start": "Sep 2021",
-      "end": "May 2022",
+      "title": "Senior Data Scientist",
+      "dates": "Sep 2021 – May 2022",
       "summary": "LazyPay, PayU's buy-now-pay-later and credit product. I worked in the transactional credit team on acquisition, risk and collections.",
+      "recognition": "\"Act as an Owner\" award for the BNPL collections project",
       "bullets": [
-        [
-          "BNPL Strategy",
-          "Whitelisting, credit limit optimization and cross-sell into loan products across 3 initiatives"
-        ],
-        [
-          "Risk Models",
-          "30M+ users whitelisted; propensity models for 4M+ users on in-house data"
-        ],
-        [
-          "Cross-Sell Acquisition",
-          "Xpress Loan whitelisting from a 128M+ user base, with experiment design"
-        ],
-        [
-          "Collections Model",
-          "XGBoost model predicting BNPL repayment (0.83 AUC out-of-time, 1,000+ features) for 200K+ users a month, saving $120K+ a year"
-        ],
-        [
-          "Feature Pipelines",
-          "6 batch pipelines for user-level data"
-        ]
+        {
+          "label": "BNPL Strategy",
+          "html": "Whitelisting, credit limit optimization and cross-sell into loan products across <span class=\"metric\">3</span> initiatives"
+        },
+        {
+          "label": "Risk Models",
+          "html": "<span class=\"metric\">30M+</span> users whitelisted; propensity models for <span class=\"metric\">4M+</span> users on in-house data"
+        },
+        {
+          "label": "Cross-Sell Acquisition",
+          "html": "Xpress Loan whitelisting from a <span class=\"metric\">128M+</span> user base, with experiment design"
+        },
+        {
+          "label": "Collections Model",
+          "html": "XGBoost model predicting BNPL repayment (<span class=\"metric\">0.83 AUC</span> out-of-time, <span class=\"metric\">1,000+</span> features) for <span class=\"metric\">200K+</span> users a month, saving <span class=\"metric\">$120K+</span> a year"
+        },
+        {
+          "label": "Feature Pipelines",
+          "html": "<span class=\"metric\">6</span> batch pipelines for user-level data"
+        }
       ],
       "more": [
-        [
-          "Collections monitoring",
-          "Set up model monitoring for the collections model so its targeting stayed reliable month to month"
-        ],
-        [
-          "Customer lifetime value",
-          "Pre-onboarding CLTV equation combining existing and newly built models"
-        ],
-        [
-          "Grey-label model",
-          "Delinquency probabilities for users onboarded through a partner app, to assess risk before extending credit"
-        ]
+        {
+          "label": "Collections monitoring",
+          "html": "Set up model monitoring for the collections model so its targeting stayed reliable month to month"
+        },
+        {
+          "label": "Customer lifetime value",
+          "html": "Pre-onboarding CLTV equation combining existing and newly built models"
+        },
+        {
+          "label": "Grey-label model",
+          "html": "Delinquency probabilities for users onboarded through a partner app, to assess risk before extending credit"
+        }
       ],
-      "recognition": "\"Act as an Owner\" award for the BNPL collections project",
       "stack": [
         "Python",
         "XGBoost",
@@ -256,58 +388,58 @@
       ]
     },
     {
-      "title": "Data Scientist",
+      "id": "ola",
       "company": "OLA",
       "company_url": "https://www.linkedin.com/company/olacabs-com/",
       "city": "Bangalore",
-      "start": "Jun 2019",
-      "end": "Sep 2021",
+      "title": "Data Scientist",
+      "dates": "Jun 2019 – Sep 2021",
       "summary": "Ride-hailing app with 200M+ customers and 2.5M+ driver partners. I worked on pricing, customer experience and the driver lifecycle.",
+      "recognition": "Special Recognition Award; 2 promotions in 2 years",
       "bullets": [
-        [
-          "Driver Onboarding Automation",
-          "Verification of 50+ document types (Australia) with Azure OCR (>90% accuracy, >95% coverage) and a screenshot-detection CNN (96% recall), saving $2M a year"
-        ],
-        [
-          "Driver Churn Prediction",
-          "PySpark + XGBoost models across 7 Indian and 16 international cities (AUC 0.7–0.8); LIME insights for a 50K-driver incentive program"
-        ],
-        [
-          "Dynamic Pricing",
-          "Modeled user price sensitivity: +4% booking conversion, +6% revenue, live in 7 cities"
-        ],
-        [
-          "Ride Category Preference",
-          "Preference model for 200M+ users, feeding weighted fares in the app"
-        ]
+        {
+          "label": "Driver Onboarding Automation",
+          "html": "Verification of <span class=\"metric\">50+</span> document types (Australia) with Azure OCR (<span class=\"metric\">&gt;90%</span> accuracy, <span class=\"metric\">&gt;95%</span> coverage) and a screenshot-detection CNN (<span class=\"metric\">96%</span> recall), saving <span class=\"metric\">$2M</span> a year"
+        },
+        {
+          "label": "Driver Churn Prediction",
+          "html": "PySpark + XGBoost models across <span class=\"metric\">7</span> Indian and <span class=\"metric\">16</span> international cities (<span class=\"metric\">AUC 0.7–0.8</span>); LIME insights for a <span class=\"metric\">50K</span>-driver incentive program"
+        },
+        {
+          "label": "Dynamic Pricing",
+          "html": "Modeled user price sensitivity: <span class=\"metric\">+4%</span> booking conversion, <span class=\"metric\">+6%</span> revenue, live in <span class=\"metric\">7</span> cities"
+        },
+        {
+          "label": "Ride Category Preference",
+          "html": "Preference model for <span class=\"metric\">200M+</span> users, feeding weighted fares in the app"
+        }
       ],
       "more": [
-        [
-          "Onboarding APIs",
-          "Served the OCR, regex and CNN checks through Django APIs used in the live onboarding flow"
-        ],
-        [
-          "Churn infrastructure",
-          "Integrated a feature store and S3 pipelines that also powered the A/B tests"
-        ],
-        [
-          "Pricing",
-          "Put user-level peak pricing into production; built peak simulations for autos and cabs and flagged underpriced trips"
-        ],
-        [
-          "Ride categories",
-          "Fare-weighting logic that prioritised high-value rides to grow GMV, with MicroStrategy dashboards to monitor it"
-        ],
-        [
-          "Customer experience",
-          "Ride intent mapping, drop suggestions and effective-supply analysis for cab allocation"
-        ],
-        [
-          "Web scraping",
-          "Scraped 10+ websites for pricing models behind the used-cars and e-commerce launches, and a user premiumness score"
-        ]
+        {
+          "label": "Onboarding APIs",
+          "html": "Served the OCR, regex and CNN checks through Django APIs used in the live onboarding flow"
+        },
+        {
+          "label": "Churn infrastructure",
+          "html": "Integrated a feature store and S3 pipelines that also powered the A/B tests"
+        },
+        {
+          "label": "Pricing",
+          "html": "Put user-level peak pricing into production; built peak simulations for autos and cabs and flagged underpriced trips"
+        },
+        {
+          "label": "Ride categories",
+          "html": "Fare-weighting logic that prioritised high-value rides to grow GMV, with MicroStrategy dashboards to monitor it"
+        },
+        {
+          "label": "Customer experience",
+          "html": "Ride intent mapping, drop suggestions and effective-supply analysis for cab allocation"
+        },
+        {
+          "label": "Web scraping",
+          "html": "Scraped <span class=\"metric\">10+</span> websites for pricing models behind the used-cars and e-commerce launches, and a user premiumness score"
+        }
       ],
-      "recognition": "Special Recognition Award; 2 promotions in 2 years",
       "stack": [
         "PySpark",
         "XGBoost",
@@ -325,192 +457,170 @@
     {
       "name": "RAGforRecruiter",
       "url": "https://github.com/swamilalit/RAGforRecruiter",
-      "topics": [
-        "llm",
-        "rag",
-        "recruitment",
-        "generative-ai",
-        "retrieval-augmented-generation",
-        "claude",
-        "anthropic",
-        "hybrid-search",
-        "bm25",
-        "embeddings",
-        "streamlit",
-        "python"
-      ],
       "kind": "LLM · RAG",
       "text": "Chat with resumes: hybrid BM25 + embedding retrieval and Claude answers that cite the resume lines they used. Benchmarked on 64 labeled queries."
     },
     {
       "name": "TravelReviewSentiment",
       "url": "https://github.com/swamilalit/TravelReviewSentiment",
-      "topics": [
-        "distilbert",
-        "nlp",
-        "pytorch",
-        "sentiment-analysis",
-        "docker",
-        "fastapi",
-        "kubernetes",
-        "mlflow",
-        "mlops",
-        "model-monitoring",
-        "python",
-        "transformers"
-      ],
       "kind": "NLP · PyTorch",
       "text": "Flag negative hotel reviews: fine-tuned DistilBERT vs TF-IDF on 18k TripAdvisor reviews, served with FastAPI, Docker and Kubernetes, with drift monitoring."
     },
     {
       "name": "TopBitesDiscoverer",
       "url": "https://github.com/swamilalit/TopBitesDiscoverer",
-      "topics": [
-        "recommender-system",
-        "web-app",
-        "collaborative-filtering",
-        "docker",
-        "fastapi",
-        "food",
-        "machine-learning",
-        "python",
-        "recommendation-engine",
-        "sql",
-        "streamlit"
-      ],
       "kind": "Recommender",
       "text": "Where to eat and what to order: Bayesian top-rated ranking in SQL, EASE recommendations and dish mining on 333k Google reviews, served with FastAPI and Streamlit."
     },
     {
       "name": "AcademicScorePredictor",
       "url": "https://github.com/swamilalit/AcademicScorePredictor",
-      "topics": [
-        "hyperparameter-tuning",
-        "machine-learning",
-        "mlops",
-        "airflow",
-        "docker",
-        "education",
-        "explainable-ai",
-        "fastapi",
-        "kubernetes",
-        "lightgbm",
-        "mlflow",
-        "optuna",
-        "shap",
-        "xgboost"
-      ],
       "kind": "MLOps · XGBoost",
       "text": "Early-warning model for student failure: tuned XGBoost/LightGBM with SHAP reasons, fairness audit, MLflow registry, Airflow retraining and a FastAPI service."
     },
     {
       "name": "Hand2CursorTech",
       "url": "https://github.com/swamilalit/Hand2CursorTech",
-      "topics": [
-        "computer-vision",
-        "gesture-recognition",
-        "mediapipe",
-        "opencv",
-        "python",
-        "hand-tracking",
-        "human-computer-interaction"
-      ],
       "kind": "Computer vision",
       "text": "Control the mouse with hand gestures from a webcam: MediaPipe hand landmarks, debounced gesture recognition, One Euro smoothing and edge-triggered clicks."
     },
     {
       "name": "Speech2Math",
       "url": "https://github.com/swamilalit/Speech2Math",
-      "topics": [
-        "python",
-        "speech-recognition",
-        "streamlit",
-        "accessibility",
-        "docker",
-        "mathematics",
-        "nlp",
-        "speech-to-text"
-      ],
       "kind": "Speech · Streamlit",
       "text": "Say an equation, get the symbols: speech recognition plus a tested parser for spoken maths (powers, nPr, nCr, integrals, Greek letters), as a Streamlit app."
     },
     {
       "name": "PastaIQ-TypeDetection",
       "url": "https://github.com/swamilalit/PastaIQ-TypeDetection",
-      "topics": [
-        "computer-vision",
-        "deep-learning",
-        "image-classification",
-        "docker",
-        "fastai",
-        "gradio",
-        "onnx",
-        "onnxruntime",
-        "pytorch",
-        "resnet"
-      ],
       "kind": "Computer vision · ONNX",
       "text": "Identify 20 pasta types from a photo: ResNet34 (85.6% top-1, 97.3% top-3), converted to ONNX with verified parity, served as a Gradio app on CPU."
     },
     {
       "name": "PathfinderRL",
       "url": "https://github.com/swamilalit/PathfinderRL",
-      "topics": [
-        "q-learning",
-        "reinforcement-learning",
-        "sarsa",
-        "numpy",
-        "python",
-        "reward-hacking",
-        "value-iteration"
-      ],
       "kind": "Reinforcement learning",
       "text": "SARSA vs Q-learning scored against the exact optimum from value iteration, including a reward-hacking bug found and fixed in the original environment."
     }
   ],
+  "skills": [
+    {
+      "group": "Generative AI & LLMs",
+      "items": "RAG, Text-to-SQL, AI agents and multi-agent systems, LangGraph, LangChain, LlamaIndex, prompt engineering, fine-tuning (LoRA, QLoRA), LLM evaluation, OpenAI, Claude, LLaMA"
+    },
+    {
+      "group": "Machine learning",
+      "items": "XGBoost, LightGBM, scikit-learn, PyTorch, TensorFlow, Keras, time series forecasting, recommendation, NLP, computer vision (OpenCV, OCR), clustering, AutoML (PyCaret, H2O)"
+    },
+    {
+      "group": "MLOps & deployment",
+      "items": "MLflow, Kedro, Airflow, Docker, Kubernetes, AWS SageMaker, GitLab CI/CD, model monitoring, A/B testing, SHAP and LIME"
+    },
+    {
+      "group": "Data engineering",
+      "items": "Python, SQL, PySpark, Spark, Hadoop, dbt, Snowflake, PostgreSQL, MySQL, MongoDB, vector databases (Pinecone, Supabase, ChromaDB), Selenium"
+    },
+    {
+      "group": "Cloud",
+      "items": "AWS (SageMaker, Lambda, S3, EC2, Redshift, RDS), Azure, GCP"
+    },
+    {
+      "group": "Analytics & BI",
+      "items": "Power BI, Tableau, Looker, MicroStrategy, Streamlit, Plotly, Matplotlib, Seaborn"
+    },
+    {
+      "group": "Leading",
+      "items": "Data and AI strategy, stakeholder management, mentoring, system design"
+    },
+    {
+      "group": "Languages",
+      "items": "English (professional), Hindi (native), Marwari (native), Spanish (intermediate)"
+    }
+  ],
   "education": {
-    "degree": "B.Tech Chemical Engineering",
     "school": "Indian Institute of Technology Delhi",
-    "school_short": "IIT Delhi",
-    "school_wikipedia": "https://en.wikipedia.org/wiki/IIT_Delhi",
-    "years": "2015–2019",
+    "degree": "B.Tech Chemical Engineering",
     "minor": "Technologies for Sustainable Rural Development",
+    "years": "2015–2019",
     "honors": [
       "JEE: top 0.1% of 1.4M candidates"
     ],
-    "publication": "*Reaction Dynamics of Steam Reforming of Glycerol*, IJAMR Vol. 5, Issue 8, 2018",
-    "publication_url": "https://drive.google.com/file/d/1U_AFBspWN42iPb6SaCK5HRGvVcrY5kpO/view?usp=sharing",
-    "awards": [
-      [
-        "Special Recognition Award",
-        "OLA"
-      ],
-      [
-        "\"Act as an Owner\" award",
-        "PayU Finance"
-      ],
-      [
-        "Featured 3x in the Tech Newsletter",
-        "Kitopi"
-      ],
-      [
-        "Top 0.1% of 1.4M candidates, JEE",
-        "India"
-      ],
-      [
-        "Rank 301 internationally, 15th SOF National Science Olympiad",
-        "14 Asian countries"
-      ],
-      [
-        "Winner, 2nd Inter IIT Cultural Championship",
-        "IIT Kanpur"
-      ],
-      [
-        "Pearl of Kumaon; Outstanding and Significant Contribution in Cultural Activities",
-        "IIT Delhi"
-      ]
-    ]
+    "publication_html": "<em>Reaction Dynamics of Steam Reforming of Glycerol</em>",
+    "publication_venue": "IJAMR Vol. 5, Issue 8, 2018",
+    "publication_url": "https://drive.google.com/file/d/1U_AFBspWN42iPb6SaCK5HRGvVcrY5kpO/view?usp=sharing"
   },
+  "awards": [
+    {
+      "what": "Special Recognition Award",
+      "where": "OLA"
+    },
+    {
+      "what": "\"Act as an Owner\" award",
+      "where": "PayU Finance"
+    },
+    {
+      "what": "Featured 3x in the Tech Newsletter",
+      "where": "Kitopi"
+    },
+    {
+      "what": "Top 0.1% of 1.4M candidates, JEE",
+      "where": "India"
+    },
+    {
+      "what": "Rank 301 internationally, 15th SOF National Science Olympiad",
+      "where": "14 Asian countries"
+    },
+    {
+      "what": "Winner, 2nd Inter IIT Cultural Championship",
+      "where": "IIT Kanpur"
+    },
+    {
+      "what": "Pearl of Kumaon; Outstanding and Significant Contribution in Cultural Activities",
+      "where": "IIT Delhi"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Machine Learning",
+      "issuer": "Stanford University · Coursera",
+      "url": "https://www.coursera.org/account/accomplishments/verify/ZZXH2YM92FW6"
+    },
+    {
+      "name": "Deep Learning Nanodegree",
+      "issuer": "Udacity",
+      "url": "https://www.udacity.com/certificate/KV5ADFKW"
+    },
+    {
+      "name": "Data Science in Python",
+      "issuer": "University of Michigan · Coursera",
+      "url": "https://www.coursera.org/account/accomplishments/certificate/QKGN88WRFAGJ"
+    },
+    {
+      "name": "Hadoop Platform & Application Framework",
+      "issuer": "UC San Diego · Coursera",
+      "url": "https://www.coursera.org/account/accomplishments/certificate/WR3RNFTMU2GZ"
+    },
+    {
+      "name": "Generative AI Series: MLOps for GenAI, GenAI Agents",
+      "issuer": "Google Cloud",
+      "url": ""
+    },
+    {
+      "name": "Career Essentials in Generative AI",
+      "issuer": "Microsoft & LinkedIn",
+      "url": ""
+    },
+    {
+      "name": "LLM Fine-Tuning & LlamaIndex",
+      "issuer": "Udemy",
+      "url": ""
+    },
+    {
+      "name": "Agentic System Design",
+      "issuer": "Educative",
+      "url": ""
+    }
+  ],
   "leadership": [
     {
       "role": "Core Team, Entrepreneurship Development Cell",
@@ -559,197 +669,38 @@
       "text": "Designed a project-based innovation lab and ran 'A Right Step', a 600-person forum on schooling in Pandhurna, Madhya Pradesh."
     }
   ],
-  "skills": {
-    "ranked": [
-      "Machine learning in production (XGBoost/LightGBM, forecasting, classification, recommendation)",
-      "GenAI and LLM systems (RAG, Text-to-SQL, multi-agent systems, LangGraph, LangChain, LlamaIndex)",
-      "Credit risk and FinTech modeling (BNPL, collections, portfolio risk)",
-      "MLOps (MLflow, Airflow, Docker, Kubernetes, SageMaker, CI/CD, monitoring)",
-      "Data engineering (PySpark, Snowflake, dbt, ETL)",
-      "Leadership (team mentoring, stakeholder management, data/AI strategy)"
-    ],
-    "groups": [
-      [
-        "Generative AI & LLMs",
-        "RAG, Text-to-SQL, AI agents and multi-agent systems, LangGraph, LangChain, LlamaIndex, prompt engineering, fine-tuning (LoRA, QLoRA), LLM evaluation, OpenAI, Claude, LLaMA"
-      ],
-      [
-        "Machine learning",
-        "XGBoost, LightGBM, scikit-learn, PyTorch, TensorFlow, Keras, time series forecasting, recommendation, NLP, computer vision (OpenCV, OCR), clustering, AutoML (PyCaret, H2O)"
-      ],
-      [
-        "MLOps & deployment",
-        "MLflow, Kedro, Airflow, Docker, Kubernetes, AWS SageMaker, GitLab CI/CD, model monitoring, A/B testing, SHAP and LIME"
-      ],
-      [
-        "Data engineering",
-        "Python, SQL, PySpark, Spark, Hadoop, dbt, Snowflake, PostgreSQL, MySQL, MongoDB, vector databases (Pinecone, Supabase, ChromaDB), Selenium"
-      ],
-      [
-        "Cloud",
-        "AWS (SageMaker, Lambda, S3, EC2, Redshift, RDS), Azure, GCP"
-      ],
-      [
-        "Analytics & BI",
-        "Power BI, Tableau, Looker, MicroStrategy, Streamlit, Plotly, Matplotlib, Seaborn"
-      ],
-      [
-        "Leading",
-        "Data and AI strategy, stakeholder management, mentoring, system design"
-      ]
-    ],
-    "languages": [
-      "English (professional)",
-      "Hindi (native)",
-      "Marwari (native)",
-      "Spanish (intermediate)"
-    ],
-    "knows_about": [
-      "Machine Learning",
-      "Data Science",
-      "Generative AI",
-      "Large Language Models",
-      "Retrieval-Augmented Generation",
-      "AI Agents",
-      "Text-to-SQL",
-      "Time Series Forecasting",
-      "Recommender Systems",
-      "Credit Risk Modeling",
-      "Dynamic Pricing",
-      "MLOps",
-      "Python",
-      "PySpark",
-      "Snowflake",
-      "LangChain",
-      "LangGraph",
-      "AWS SageMaker"
-    ],
-    "occupation_skills": "Machine Learning, Generative AI, Large Language Models, RAG, AI Agents, Time Series Forecasting, Recommender Systems, Credit Risk Modeling, MLOps, Python, SQL, PySpark",
-    "specialties": "machine learning, generative AI, LLMs, RAG, AI agents, Text-to-SQL, time series forecasting, recommender systems, credit risk modeling, dynamic pricing, MLOps",
-    "certifications": [
-      "Stanford ML (Coursera)",
-      "Udacity Deep Learning Nanodegree",
-      "Microsoft & LinkedIn Career Essentials in GenAI",
-      "Google Cloud GenAI Series",
-      "UMich Data Science in Python",
-      "Udemy LLM Fine-Tuning & LlamaIndex",
-      "UCSD Hadoop",
-      "Educative Agentic System Design"
-    ],
-    "certification_links": [
-      [
-        "Machine Learning",
-        "Stanford University · Coursera",
-        "https://www.coursera.org/account/accomplishments/verify/ZZXH2YM92FW6"
-      ],
-      [
-        "Deep Learning Nanodegree",
-        "Udacity",
-        "https://www.udacity.com/certificate/KV5ADFKW"
-      ],
-      [
-        "Data Science in Python",
-        "University of Michigan · Coursera",
-        "https://www.coursera.org/account/accomplishments/certificate/QKGN88WRFAGJ"
-      ],
-      [
-        "Hadoop Platform & Application Framework",
-        "UC San Diego · Coursera",
-        "https://www.coursera.org/account/accomplishments/certificate/WR3RNFTMU2GZ"
-      ],
-      [
-        "Generative AI Series: MLOps for GenAI, GenAI Agents",
-        "Google Cloud",
-        ""
-      ],
-      [
-        "Career Essentials in Generative AI",
-        "Microsoft & LinkedIn",
-        ""
-      ],
-      [
-        "LLM Fine-Tuning & LlamaIndex",
-        "Udemy",
-        ""
-      ],
-      [
-        "Agentic System Design",
-        "Educative",
-        ""
-      ]
-    ]
-  },
-  "site": {
-    "principles": [
-      [
-        "Start from a number the business already tracks",
-        "Revenue, food waste, approvals, repayments, churn. Every project below is tied to one, and judged by it."
-      ],
-      [
-        "Ship it, then keep it running",
-        "Daily campaign engines, forecasts used by kitchens, pricing live in 7 cities, monitored credit models. Production is where the value is."
-      ],
-      [
-        "Lead while building",
-        "I'm the technical lead for ML and analytics, guiding 2–3 data team members, and I still write the code."
-      ]
-    ],
-    "stats": [
-      [
-        "$4M+",
-        "monthly revenue from a campaign engine I built"
-      ],
-      [
-        "30M+",
-        "users whitelisted by my credit models"
-      ],
-      [
-        "$2M",
-        "a year saved by onboarding automation"
-      ],
-      [
-        "7+",
-        "years shipping ML to production"
-      ]
-    ]
-  },
-  "derived": {
-    "page_title": "Lalit Swami | Data Science Lead in Dubai: ML & Generative AI",
-    "meta_description": "Data Science Lead in Dubai. 7+ years shipping ML and GenAI systems in FinTech, food tech and ride-hailing. IIT Delhi. Ex-Kitopi, PayU Finance, OLA.",
-    "og_image": "https://swamilalit.github.io/og-card.png",
-    "faq": [
-      {
-        "q": "Who is Lalit Swami?",
-        "a": "Lalit Swami is a Data Science Lead at SILQ Finance in Dubai, UAE, specializing in production machine learning and generative AI. He previously worked at Kitopi, PayU Finance and OLA, and studied at IIT Delhi."
-      },
-      {
-        "q": "What does Lalit Swami specialize in?",
-        "a": "Recommendation systems, demand forecasting, credit risk modeling, and LLM applications such as RAG, Text-to-SQL and multi-agent systems, along with the MLOps needed to run them in production."
-      },
-      {
-        "q": "Where does Lalit Swami work now?",
-        "a": "Since December 2025 Lalit Swami has been Data Science Lead at SILQ Finance in Dubai, a B2B lending company for SMEs. He runs analytics and risk modeling for a SAR 450M+ lending portfolio across 300+ SMEs."
-      },
-      {
-        "q": "What did Lalit Swami build at Kitopi?",
-        "a": "As Senior Machine Learning Engineer at Kitopi (May 2022 to November 2025), he built a campaign recommendation engine for 500+ Deliveroo brands ($4M+ monthly revenue), demand forecasting for 90+ UAE kitchens ($200K/month less waste), and a Text-to-SQL RAG assistant on Snowflake that cut ad-hoc data requests by 40%."
-      },
-      {
-        "q": "Has Lalit Swami built generative AI and LLM systems?",
-        "a": "Yes. At Kitopi he built a Text-to-SQL assistant using retrieval-augmented generation (RAG) over Snowflake, and a multi-agent conversational recommender for dine-in bookings, restaurant discovery and loyalty, which he presented at KitCon."
-      },
-      {
-        "q": "What credit risk and FinTech work has Lalit Swami done?",
-        "a": "At PayU Finance (LazyPay) he built BNPL credit risk models that whitelisted 30M+ users and an XGBoost collections model (0.83 AUC out-of-time) saving $120K+ a year. At SILQ Finance he builds predictive risk models for early default detection on a B2B lending portfolio."
-      },
-      {
-        "q": "Where did Lalit Swami study?",
-        "a": "He holds a B.Tech in Chemical Engineering from the Indian Institute of Technology (IIT) Delhi (2015–2019), and ranked in the top 0.1% of 1.4M JEE candidates."
-      },
-      {
-        "q": "How can I contact Lalit Swami?",
-        "a": "Email lalit.swami@alumni.iitd.ac.in or message him on LinkedIn."
-      }
-    ]
-  }
+  "faq": [
+    {
+      "q": "Who is Lalit Swami?",
+      "a": "Lalit Swami is a Data Science Lead at SILQ Finance in Dubai, UAE, specializing in production machine learning and generative AI. He previously worked at Kitopi, PayU Finance and OLA, and studied at IIT Delhi."
+    },
+    {
+      "q": "What does Lalit Swami specialize in?",
+      "a": "Recommendation systems, demand forecasting, credit risk modeling, and LLM applications such as RAG, Text-to-SQL and multi-agent systems, along with the MLOps needed to run them in production."
+    },
+    {
+      "q": "Where does Lalit Swami work now?",
+      "a": "Since December 2025 Lalit Swami has been Data Science Lead at SILQ Finance in Dubai, a B2B lending company for SMEs. He runs analytics and risk modeling for a SAR 450M+ lending portfolio across 300+ SMEs."
+    },
+    {
+      "q": "What did Lalit Swami build at Kitopi?",
+      "a": "As Senior Machine Learning Engineer at Kitopi (May 2022 to November 2025), he built a campaign recommendation engine for 500+ Deliveroo brands ($4M+ monthly revenue), demand forecasting for 90+ UAE kitchens ($200K/month less waste), and a Text-to-SQL RAG assistant on Snowflake that cut ad-hoc data requests by 40%."
+    },
+    {
+      "q": "Has Lalit Swami built generative AI and LLM systems?",
+      "a": "Yes. At Kitopi he built a Text-to-SQL assistant using retrieval-augmented generation (RAG) over Snowflake, and a multi-agent conversational recommender for dine-in bookings, restaurant discovery and loyalty, which he presented at KitCon."
+    },
+    {
+      "q": "What credit risk and FinTech work has Lalit Swami done?",
+      "a": "At PayU Finance (LazyPay) he built BNPL credit risk models that whitelisted 30M+ users and an XGBoost collections model (0.83 AUC out-of-time) saving $120K+ a year. At SILQ Finance he builds predictive risk models for early default detection on a B2B lending portfolio."
+    },
+    {
+      "q": "Where did Lalit Swami study?",
+      "a": "He holds a B.Tech in Chemical Engineering from the Indian Institute of Technology (IIT) Delhi (2015–2019), and ranked in the top 0.1% of 1.4M JEE candidates."
+    },
+    {
+      "q": "How can I contact Lalit Swami?",
+      "a": "Email lalit.swami@alumni.iitd.ac.in or message him on LinkedIn."
+    }
+  ]
 }
