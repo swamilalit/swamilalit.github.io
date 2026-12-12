@@ -1,0 +1,19 @@
+# Keeps the build current: one grouped PR a month per ecosystem.
+# Each PR runs the build workflow (type check + build) before it can be merged.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      astro-and-tailwind: { patterns: ["astro", "@astrojs/*", "tailwindcss", "@tailwindcss/*", "@fontsource-variable/*"] }
+    ignore:
+      - dependency-name: typescript   # @astrojs/check supports only TypeScript 5-6
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node" # follows .nvmrc
+        update-types: ["version-update:semver-major"]

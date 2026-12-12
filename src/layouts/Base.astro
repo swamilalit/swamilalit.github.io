@@ -18,6 +18,10 @@ interface Props {
   nodes?: Record<string, unknown>[];
   /** Keep out of search engines and the sitemap (e.g. the 404 page). */
   noindex?: boolean;
+  /** Extra properties for this page's own schema.org node (e.g. an Article's headline and dates). */
+  page?: Record<string, unknown>;
+  /** Canonical URL when the content lives elsewhere first (an article cross-posted from Medium). */
+  canonical?: string;
 }
 
 const { identity: i, head: h, schema } = view;
@@ -28,6 +32,8 @@ const {
   type = 'WebPage',
   nodes = [],
   noindex = false,
+  page = {},
+  canonical,
 } = Astro.props;
 
 const site = i.website;
@@ -52,6 +58,7 @@ const jsonLd = {
       inLanguage: 'en',
       ...(isProfile ? { mainEntity: { '@id': schema.person['@id'] } } : {}),
       about: { '@id': schema.person['@id'] },
+      ...page,
     },
     schema.person,
     ...nodes.map((n, k) => ({ '@id': `${url}#node-${k + 1}`, ...n, isPartOf: { '@id': pageId } })),
@@ -66,7 +73,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={i.name} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical ?? url} />}
     <meta name="google-site-verification" content="xoSdLeCj6Pt2LfeixnSCKs9psk5Veq0AitPvujb5kU8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -94,6 +101,11 @@ const jsonLd = {
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {view.site.analytics_goatcounter && (
+      // Cookie-free visit counts (GoatCounter): no personal data, no consent banner.
+      // Every page counts, noindex ones too: /summary/ opens and 404 paths are worth seeing.
+      <script is:inline async data-goatcounter={`https://${view.site.analytics_goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+    )}
 
     <!-- Theme before paint: saved choice, else the OS setting -->
     <script is:inline>

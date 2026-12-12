@@ -1,0 +1,83 @@
+---
+// The profile on one printable page: for forwarding, or "Print > Save as PDF".
+// Same facts as the home page, resume-level bullets only. No phone number (the
+// Publish Gate fails on one). noindex: it repeats the home page.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { view as v } from '../lib/profile';
+
+const { identity: i, hero, education: e } = v;
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+<Base path="/summary/" title={`${i.name}, ${i.title}: summary`} description={`${i.name}'s profile on one printable page.`} noindex>
+  <div class="no-print sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-md">
+    <div class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-4 px-5 sm:px-8">
+      <a href="/" class="inline-flex items-center gap-1.5 text-sm text-muted no-underline hover:text-ink"><Icon name="back" class="size-4" /> Full profile</a>
+      <button type="button" onclick="print()" class="inline-flex items-center gap-2 rounded-lg bg-ink px-3 py-1.5 text-sm font-medium text-paper hover:opacity-85">
+        <Icon name="printer" /> Print or save as PDF
+      </button>
+    </div>
+  </div>
+
+  <main id="main" class="summary mx-auto max-w-3xl px-5 py-10 sm:px-8">
+    <header class="border-b border-line pb-5">
+      <h1 class="text-3xl font-semibold tracking-tight text-ink">{i.name}</h1>
+      <p class="mt-1 text-lg text-ink">{hero.role} · {hero.company} · {hero.city}</p>
+      <p class="mt-2 flex flex-wrap gap-x-4 text-sm text-muted">
+        <a href={`mailto:${i.email}`} class="link">{i.email}</a>
+        <a href={i.linkedin} class="link">{host(i.linkedin)}</a>
+        <a href={i.github} class="link">{host(i.github)}</a>
+        <a href={i.website} class="link">{host(i.website)}</a>
+      </p>
+    </header>
+
+    <section class="mt-5">
+      <p class="text-sm text-ink" set:html={hero.about_html} />
+      <p class="mt-2 text-sm text-muted">Focus: {hero.focus_areas.join(' · ')}</p>
+    </section>
+
+    <section class="mt-6">
+      <h2 class="eyebrow">Experience</h2>
+      {v.roles.map((r) => (
+        <div class="mt-4 break-inside-avoid">
+          <p class="flex flex-wrap justify-between gap-x-4 text-sm">
+            <span><span class="font-semibold text-ink">{r.title}</span> · <span class="text-ink">{r.company}</span>, {r.city}</span>
+            <span class="font-mono text-xs text-muted">{r.dates}</span>
+          </p>
+          <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm text-muted marker:text-line">
+            {r.bullets.map(({ label, html }) => <li><span class="text-ink">{label}:</span> <span set:html={html} /></li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="mt-6 grid gap-6 text-sm sm:grid-cols-2">
+      <div class="break-inside-avoid">
+        <h2 class="eyebrow">Education</h2>
+        <p class="mt-2 font-semibold text-ink">{e.school}</p>
+        <p class="text-muted">{e.degree}, {e.years}</p>
+        {e.honors.map((h) => <p class="text-muted">{h}</p>)}
+      </div>
+      <div class="break-inside-avoid">
+        <h2 class="eyebrow">Recognition</h2>
+        <ul class="mt-2 space-y-0.5 text-muted">
+          {v.awards.slice(0, 4).map(({ what, where }) => <li><span class="text-ink">{what}</span> · {where}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-6 break-inside-avoid text-sm">
+      <h2 class="eyebrow">Skills</h2>
+      <dl class="mt-2 space-y-1">
+        {v.skills.map(({ group, items }) => (
+          <div class="grid gap-x-4 sm:grid-cols-[10rem_1fr]">
+            <dt class="font-medium text-ink">{group}</dt>
+            <dd class="text-muted">{items.map((it) => it.name).join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <p class="mt-8 border-t border-line pt-4 text-xs text-muted">Full profile with every project and case study: {host(i.website)} · Updated {v.updated}</p>
+  </main>
+</Base>

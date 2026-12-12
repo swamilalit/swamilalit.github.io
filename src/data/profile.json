@@ -8,7 +8,13 @@
     "email": "lalit.swami@alumni.iitd.ac.in",
     "linkedin": "https://www.linkedin.com/in/lalit-swami/",
     "github": "https://github.com/swamilalit",
-    "website": "https://swamilalit.github.io/"
+    "website": "https://swamilalit.github.io/",
+    "photo": "/headshot.jpg",
+    "initials": "LS"
+  },
+  "site": {
+    "analytics_goatcounter": "swamilalit",
+    "vcard": "/lalit-swami.vcf"
   },
   "head": {
     "title": "Lalit Swami | Data Science Lead in Dubai: ML & Generative AI",
@@ -105,6 +111,7 @@
         "Marwari",
         "Spanish"
       ],
+      "image": "https://swamilalit.github.io/headshot.jpg",
       "sameAs": [
         "https://www.linkedin.com/in/lalit-swami/",
         "https://github.com/swamilalit"
@@ -189,7 +196,16 @@
     "focus_html": "Analytics and risk modeling for a <span class=\"metric\">SAR 450M+</span> B2B lending portfolio across <span class=\"metric\">300+</span> SMEs",
     "experience": "7+ years",
     "education": "IIT Delhi",
-    "industries": "FinTech, food tech, ride-hailing"
+    "industries": "FinTech, food tech, ride-hailing",
+    "city": "Dubai, UAE",
+    "focus_areas": [
+      "Machine learning in production",
+      "GenAI and LLM systems",
+      "Credit risk and FinTech modeling",
+      "MLOps",
+      "Data engineering",
+      "Leadership"
+    ]
   },
   "stats": [
     {
@@ -213,6 +229,10 @@
     {
       "head": "Start from a number the business already tracks",
       "text": "Revenue, food waste, approvals, repayments, churn. Every project below is tied to one, and judged by it."
+    },
+    {
+      "head": "Test it like a credit model",
+      "text": "Out-of-time validation and monitoring after launch (0.83 AUC out-of-time on the BNPL collections model). I hold LLM work to the same bar: RAGforRecruiter is scored on 64 labeled queries."
     },
     {
       "head": "Ship it, then keep it running",
@@ -268,7 +288,8 @@
         "Credit risk",
         "Portfolio analytics",
         "BI dashboards"
-      ]
+      ],
+      "case_studies": []
     },
     {
       "id": "kitopi",
@@ -330,7 +351,8 @@
         "AWS SageMaker",
         "Airflow",
         "Docker"
-      ]
+      ],
+      "case_studies": []
     },
     {
       "id": "payu-finance",
@@ -385,7 +407,8 @@
         "Feature engineering",
         "Experiment design",
         "Credit risk"
-      ]
+      ],
+      "case_studies": []
     },
     {
       "id": "ola",
@@ -450,9 +473,12 @@
         "S3",
         "MicroStrategy",
         "Selenium"
-      ]
+      ],
+      "case_studies": []
     }
   ],
+  "case_studies": [],
+  "testimonials": [],
   "projects": [
     {
       "name": "RAGforRecruiter",
@@ -506,35 +532,516 @@
   "skills": [
     {
       "group": "Generative AI & LLMs",
-      "items": "RAG, Text-to-SQL, AI agents and multi-agent systems, LangGraph, LangChain, LlamaIndex, prompt engineering, fine-tuning (LoRA, QLoRA), LLM evaluation, OpenAI, Claude, LLaMA"
+      "items": [
+        {
+          "name": "RAG",
+          "used_in": [
+            {
+              "label": "Kitopi",
+              "href": "/#kitopi"
+            },
+            {
+              "label": "RAGforRecruiter",
+              "href": "https://github.com/swamilalit/RAGforRecruiter"
+            }
+          ]
+        },
+        {
+          "name": "Text-to-SQL",
+          "used_in": []
+        },
+        {
+          "name": "AI agents and multi-agent systems",
+          "used_in": []
+        },
+        {
+          "name": "LangGraph",
+          "used_in": [
+            {
+              "label": "Kitopi",
+              "href": "/#kitopi"
+            }
+          ]
+        },
+        {
+          "name": "LangChain",
+          "used_in": [
+            {
+              "label": "Kitopi",
+              "href": "/#kitopi"
+            }
+          ]
+        },
+        {
+          "name": "LlamaIndex",
+          "used_in": []
+        },
+        {
+          "name": "prompt engineering",
+          "used_in": []
+        },
+        {
+          "name": "fine-tuning (LoRA, QLoRA)",
+          "used_in": []
+        },
+        {
+          "name": "LLM evaluation",
+          "used_in": []
+        },
+        {
+          "name": "OpenAI",
+          "used_in": []
+        },
+        {
+          "name": "Claude",
+          "used_in": [
+            {
+              "label": "RAGforRecruiter",
+              "href": "https://github.com/swamilalit/RAGforRecruiter"
+            }
+          ]
+        },
+        {
+          "name": "LLaMA",
+          "used_in": []
+        }
+      ]
     },
     {
       "group": "Machine learning",
-      "items": "XGBoost, LightGBM, scikit-learn, PyTorch, TensorFlow, Keras, time series forecasting, recommendation, NLP, computer vision (OpenCV, OCR), clustering, AutoML (PyCaret, H2O)"
+      "items": [
+        {
+          "name": "XGBoost",
+          "used_in": [
+            {
+              "label": "Kitopi",
+              "href": "/#kitopi"
+            },
+            {
+              "label": "PayU Finance",
+              "href": "/#payu-finance"
+            },
+            {
+              "label": "OLA",
+              "href": "/#ola"
+            },
+            {
+              "label": "AcademicScorePredictor",
+              "href": "https://github.com/swamilalit/AcademicScorePredictor"
+            }
+          ]
+        },
+        {
+          "name": "LightGBM",
+          "used_in": [
+            {
+              "label": "AcademicScorePredictor",
+              "href": "https://github.com/swamilalit/AcademicScorePredictor"
+            }
+          ]
+        },
+        {
+          "name": "scikit-learn",
+          "used_in": []
+        },
+        {
+          "name": "PyTorch",
+          "used_in": [
+            {
+              "label": "TravelReviewSentiment",
+              "href": "https://github.com/swamilalit/TravelReviewSentiment"
+            },
+            {
+              "label": "PastaIQ-TypeDetection",
+              "href": "https://github.com/swamilalit/PastaIQ-TypeDetection"
+            }
+          ]
+        },
+        {
+          "name": "TensorFlow",
+          "used_in": []
+        },
+        {
+          "name": "Keras",
+          "used_in": []
+        },
+        {
+          "name": "time series forecasting",
+          "used_in": []
+        },
+        {
+          "name": "recommendation",
+          "used_in": []
+        },
+        {
+          "name": "NLP",
+          "used_in": [
+            {
+              "label": "TravelReviewSentiment",
+              "href": "https://github.com/swamilalit/TravelReviewSentiment"
+            },
+            {
+              "label": "Speech2Math",
+              "href": "https://github.com/swamilalit/Speech2Math"
+            }
+          ]
+        },
+        {
+          "name": "computer vision (OpenCV, OCR)",
+          "used_in": []
+        },
+        {
+          "name": "clustering",
+          "used_in": []
+        },
+        {
+          "name": "AutoML (PyCaret, H2O)",
+          "used_in": []
+        }
+      ]
     },
     {
       "group": "MLOps & deployment",
-      "items": "MLflow, Kedro, Airflow, Docker, Kubernetes, AWS SageMaker, GitLab CI/CD, model monitoring, A/B testing, SHAP and LIME"
+      "items": [
+        {
+          "name": "MLflow",
+          "used_in": [
+            {
+              "label": "TravelReviewSentiment",
+              "href": "https://github.com/swamilalit/TravelReviewSentiment"
+            },
+            {
+              "label": "AcademicScorePredictor",
+              "href": "https://github.com/swamilalit/AcademicScorePredictor"
+            }
+          ]
+        },
+        {
+          "name": "Kedro",
+          "used_in": []
+        },
+        {
+          "name": "Airflow",
+          "used_in": [
+            {
+              "label": "Kitopi",
+              "href": "/#kitopi"
+            },
+            {
+              "label": "AcademicScorePredictor",
+              "href": "https://github.com/swamilalit/AcademicScorePredictor"
+            }
+          ]
+        },
+        {
+          "name": "Docker",
+          "used_in": [
+            {
+              "label": "Kitopi",
+              "href": "/#kitopi"
+            },
+            {
+              "label": "TravelReviewSentiment",
+              "href": "https://github.com/swamilalit/TravelReviewSentiment"
+            },
+            {
+              "label": "TopBitesDiscoverer",
+              "href": "https://github.com/swamilalit/TopBitesDiscoverer"
+            },
+            {
+              "label": "AcademicScorePredictor",
+              "href": "https://github.com/swamilalit/AcademicScorePredictor"
+            },
+            {
+              "label": "Speech2Math",
+              "href": "https://github.com/swamilalit/Speech2Math"
+            },
+            {
+              "label": "PastaIQ-TypeDetection",
+              "href": "https://github.com/swamilalit/PastaIQ-TypeDetection"
+            }
+          ]
+        },
+        {
+          "name": "Kubernetes",
+          "used_in": [
+            {
+              "label": "TravelReviewSentiment",
+              "href": "https://github.com/swamilalit/TravelReviewSentiment"
+            },
+            {
+              "label": "AcademicScorePredictor",
+              "href": "https://github.com/swamilalit/AcademicScorePredictor"
+            }
+          ]
+        },
+        {
+          "name": "AWS SageMaker",
+          "used_in": [
+            {
+              "label": "Kitopi",
+              "href": "/#kitopi"
+            }
+          ]
+        },
+        {
+          "name": "GitLab CI/CD",
+          "used_in": []
+        },
+        {
+          "name": "model monitoring",
+          "used_in": [
+            {
+              "label": "TravelReviewSentiment",
+              "href": "https://github.com/swamilalit/TravelReviewSentiment"
+            }
+          ]
+        },
+        {
+          "name": "A/B testing",
+          "used_in": []
+        },
+        {
+          "name": "SHAP and LIME",
+          "used_in": []
+        }
+      ]
     },
     {
       "group": "Data engineering",
-      "items": "Python, SQL, PySpark, Spark, Hadoop, dbt, Snowflake, PostgreSQL, MySQL, MongoDB, vector databases (Pinecone, Supabase, ChromaDB), Selenium"
+      "items": [
+        {
+          "name": "Python",
+          "used_in": [
+            {
+              "label": "SILQ Finance",
+              "href": "/#silq-finance"
+            },
+            {
+              "label": "Kitopi",
+              "href": "/#kitopi"
+            },
+            {
+              "label": "PayU Finance",
+              "href": "/#payu-finance"
+            },
+            {
+              "label": "RAGforRecruiter",
+              "href": "https://github.com/swamilalit/RAGforRecruiter"
+            },
+            {
+              "label": "TravelReviewSentiment",
+              "href": "https://github.com/swamilalit/TravelReviewSentiment"
+            },
+            {
+              "label": "TopBitesDiscoverer",
+              "href": "https://github.com/swamilalit/TopBitesDiscoverer"
+            },
+            {
+              "label": "Hand2CursorTech",
+              "href": "https://github.com/swamilalit/Hand2CursorTech"
+            },
+            {
+              "label": "Speech2Math",
+              "href": "https://github.com/swamilalit/Speech2Math"
+            },
+            {
+              "label": "PathfinderRL",
+              "href": "https://github.com/swamilalit/PathfinderRL"
+            }
+          ]
+        },
+        {
+          "name": "SQL",
+          "used_in": [
+            {
+              "label": "SILQ Finance",
+              "href": "/#silq-finance"
+            },
+            {
+              "label": "PayU Finance",
+              "href": "/#payu-finance"
+            },
+            {
+              "label": "TopBitesDiscoverer",
+              "href": "https://github.com/swamilalit/TopBitesDiscoverer"
+            }
+          ]
+        },
+        {
+          "name": "PySpark",
+          "used_in": [
+            {
+              "label": "PayU Finance",
+              "href": "/#payu-finance"
+            },
+            {
+              "label": "OLA",
+              "href": "/#ola"
+            }
+          ]
+        },
+        {
+          "name": "Spark",
+          "used_in": []
+        },
+        {
+          "name": "Hadoop",
+          "used_in": []
+        },
+        {
+          "name": "dbt",
+          "used_in": []
+        },
+        {
+          "name": "Snowflake",
+          "used_in": [
+            {
+              "label": "Kitopi",
+              "href": "/#kitopi"
+            }
+          ]
+        },
+        {
+          "name": "PostgreSQL",
+          "used_in": []
+        },
+        {
+          "name": "MySQL",
+          "used_in": []
+        },
+        {
+          "name": "MongoDB",
+          "used_in": []
+        },
+        {
+          "name": "vector databases (Pinecone, Supabase, ChromaDB)",
+          "used_in": []
+        },
+        {
+          "name": "Selenium",
+          "used_in": [
+            {
+              "label": "OLA",
+              "href": "/#ola"
+            }
+          ]
+        }
+      ]
     },
     {
       "group": "Cloud",
-      "items": "AWS (SageMaker, Lambda, S3, EC2, Redshift, RDS), Azure, GCP"
+      "items": [
+        {
+          "name": "AWS (SageMaker, Lambda, S3, EC2, Redshift, RDS)",
+          "used_in": []
+        },
+        {
+          "name": "Azure",
+          "used_in": []
+        },
+        {
+          "name": "GCP",
+          "used_in": []
+        }
+      ]
     },
     {
       "group": "Analytics & BI",
-      "items": "Power BI, Tableau, Looker, MicroStrategy, Streamlit, Plotly, Matplotlib, Seaborn"
+      "items": [
+        {
+          "name": "Power BI",
+          "used_in": []
+        },
+        {
+          "name": "Tableau",
+          "used_in": []
+        },
+        {
+          "name": "Looker",
+          "used_in": []
+        },
+        {
+          "name": "MicroStrategy",
+          "used_in": [
+            {
+              "label": "OLA",
+              "href": "/#ola"
+            }
+          ]
+        },
+        {
+          "name": "Streamlit",
+          "used_in": [
+            {
+              "label": "RAGforRecruiter",
+              "href": "https://github.com/swamilalit/RAGforRecruiter"
+            },
+            {
+              "label": "TopBitesDiscoverer",
+              "href": "https://github.com/swamilalit/TopBitesDiscoverer"
+            },
+            {
+              "label": "Speech2Math",
+              "href": "https://github.com/swamilalit/Speech2Math"
+            }
+          ]
+        },
+        {
+          "name": "Plotly",
+          "used_in": []
+        },
+        {
+          "name": "Matplotlib",
+          "used_in": []
+        },
+        {
+          "name": "Seaborn",
+          "used_in": []
+        }
+      ]
     },
     {
       "group": "Leading",
-      "items": "Data and AI strategy, stakeholder management, mentoring, system design"
+      "items": [
+        {
+          "name": "Data and AI strategy",
+          "used_in": []
+        },
+        {
+          "name": "stakeholder management",
+          "used_in": []
+        },
+        {
+          "name": "mentoring",
+          "used_in": []
+        },
+        {
+          "name": "system design",
+          "used_in": []
+        }
+      ]
     },
     {
       "group": "Languages",
-      "items": "English (professional), Hindi (native), Marwari (native), Spanish (intermediate)"
+      "items": [
+        {
+          "name": "English (professional)",
+          "used_in": []
+        },
+        {
+          "name": "Hindi (native)",
+          "used_in": []
+        },
+        {
+          "name": "Marwari (native)",
+          "used_in": []
+        },
+        {
+          "name": "Spanish (intermediate)",
+          "used_in": []
+        }
+      ]
     }
   ],
   "education": {

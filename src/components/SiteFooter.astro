@@ -1,0 +1,10 @@
+---
+import { view } from '../lib/profile';
+const { identity: i } = view;
+---
+<footer class="no-print border-t border-line">
+  <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:justify-between sm:px-8">
+    <p>© {new Date().getFullYear()} {i.name} · {i.city}, {i.country}</p>
+    <p>Built with <a href="https://astro.build" class="link">Astro</a> and Tailwind CSS · <a href="https://github.com/swamilalit/swamilalit.github.io" class="link">Source</a> · Updated {view.updated}</p>
+  </div>
+</footer>

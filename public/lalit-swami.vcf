@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Swami;Lalit;;;
+FN:Lalit Swami
+TITLE:Data Science Lead
+ORG:SILQ Finance
+EMAIL;TYPE=INTERNET:lalit.swami@alumni.iitd.ac.in
+URL:https://swamilalit.github.io/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/lalit-swami/
+X-SOCIALPROFILE;TYPE=github:https://github.com/swamilalit
+ADR;TYPE=WORK:;;;Dubai;;;United Arab Emirates
+NOTE:Data Science Lead in Dubai. 7+ years shipping ML and GenAI systems in FinTech\, food tech and ride-hailing. IIT Delhi.
+END:VCARD

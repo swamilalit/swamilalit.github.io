@@ -1,0 +1,34 @@
+---
+// Sticky header for every page. On the home page links are in-page anchors (and
+// Base.astro highlights the one in view); elsewhere they point back to the home page.
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { view } from '../lib/profile';
+
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+const at = (id: string) => (home ? `#${id}` : `/#${id}`);
+const nav: [string, string][] = [
+  [at('experience'), 'Experience'],
+  ...(view.case_studies.length ? [[at('case-studies'), 'Case studies'] as [string, string]] : []),
+  [at('projects'), 'Projects'],
+  [at('skills'), 'Skills'],
+  ...(articles.length ? [['/articles/', 'Articles'] as [string, string]] : []),
+  [at('contact'), 'Contact'],
+];
+---
+<header class="no-print sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-5xl items-center gap-6 px-5 sm:px-8">
+    <a href={home ? '#top' : '/'} class="font-semibold tracking-tight text-ink no-underline">{view.identity.name}</a>
+    <nav data-nav aria-label="Sections" class="-mx-2 flex min-w-0 flex-1 gap-1 overflow-x-auto text-sm [scrollbar-width:none]">
+      {nav.map(([href, label]) => (
+        <a href={href} class="whitespace-nowrap rounded-md px-2 py-1 text-muted no-underline transition-colors hover:text-ink aria-[current]:text-ink aria-[current]:bg-line/60">{label}</a>
+      ))}
+    </nav>
+    <button type="button" data-theme-toggle aria-label="Switch light or dark theme" class="rounded-md p-2 text-muted transition-colors hover:bg-line/60 hover:text-ink">
+      <span class="dark:hidden"><Icon name="moon" /></span>
+      <span class="hidden dark:inline"><Icon name="sun" /></span>
+    </button>
+  </div>
+</header>
