@@ -23,7 +23,7 @@
     "medium": "Lalit Swami is a Data Science Lead based in Dubai with 7+ years of experience taking machine learning and generative AI from prototype to production. At SILQ Finance he leads analytics and risk modeling for a SAR 450M+ B2B lending portfolio. At Kitopi he built a campaign recommendation engine driving $4M+ in monthly revenue across 500+ brands, demand forecasting for 90+ kitchens, and a Text-to-SQL RAG assistant on Snowflake. Before that he built BNPL credit and collections models at PayU Finance and pricing, churn and OCR systems at OLA. He studied at IIT Delhi.",
     "about": "I'm a **Data Science Lead at SILQ Finance in Dubai** with **7+ years** of experience taking machine learning and generative AI from prototype to production across FinTech, food tech (F&B), e-commerce and ride-hailing, at SILQ Finance, Kitopi, PayU Finance and OLA. I'm the technical lead for ML and analytics, guiding 2–3 data team members while staying hands-on. IIT Delhi graduate.",
     "leadership": "Technical lead for ML and analytics, guiding 2–3 data team members while staying hands-on.",
-    "linkedin_hook": "I build machine learning and GenAI systems that move business numbers, and I stay hands-on from first prototype to production.",
+    "linkedin_hook": "I build machine learning and GenAI systems (LLMs, RAG, AI agents, forecasting, credit risk models) that move business numbers, and I stay hands-on from first prototype to production.",
     "toolkit": "Python, SQL, PySpark · XGBoost, LightGBM, PyTorch · LangChain, LangGraph, LlamaIndex, RAG, AI agents · MLflow, Airflow, Docker, Kubernetes, AWS SageMaker · Snowflake, dbt"
   },
   "faq": [
@@ -326,92 +326,146 @@
       "name": "RAGforRecruiter",
       "url": "https://github.com/swamilalit/RAGforRecruiter",
       "topics": [
-        "rag",
         "llm",
+        "rag",
+        "recruitment",
         "generative-ai",
-        "recruitment"
+        "retrieval-augmented-generation",
+        "claude",
+        "anthropic",
+        "hybrid-search",
+        "bm25",
+        "embeddings",
+        "streamlit",
+        "python"
       ],
       "kind": "LLM · RAG",
-      "text": "Retrieval-augmented generation app that lets recruiters chat with applicants' resumes."
+      "text": "Chat with resumes: hybrid BM25 + embedding retrieval and Claude answers that cite the resume lines they used. Benchmarked on 64 labeled queries."
     },
     {
       "name": "TravelReviewSentiment",
       "url": "https://github.com/swamilalit/TravelReviewSentiment",
       "topics": [
-        "nlp",
-        "sentiment-analysis",
         "distilbert",
-        "pytorch"
+        "nlp",
+        "pytorch",
+        "sentiment-analysis",
+        "docker",
+        "fastapi",
+        "kubernetes",
+        "mlflow",
+        "mlops",
+        "model-monitoring",
+        "python",
+        "transformers"
       ],
       "kind": "NLP · PyTorch",
-      "text": "End-to-end sentiment classifier for TripAdvisor reviews, fine-tuned on DistilBERT."
+      "text": "Flag negative hotel reviews: fine-tuned DistilBERT vs TF-IDF on 18k TripAdvisor reviews, served with FastAPI, Docker and Kubernetes, with drift monitoring."
     },
     {
       "name": "TopBitesDiscoverer",
       "url": "https://github.com/swamilalit/TopBitesDiscoverer",
       "topics": [
         "recommender-system",
-        "web-app"
+        "web-app",
+        "collaborative-filtering",
+        "docker",
+        "fastapi",
+        "food",
+        "machine-learning",
+        "python",
+        "recommendation-engine",
+        "sql",
+        "streamlit"
       ],
       "kind": "Recommender",
-      "text": "Web app that recommends top-rated dishes from reviews, wishlists and price per person."
+      "text": "Where to eat and what to order: Bayesian top-rated ranking in SQL, EASE recommendations and dish mining on 333k Google reviews, served with FastAPI and Streamlit."
     },
     {
       "name": "AcademicScorePredictor",
       "url": "https://github.com/swamilalit/AcademicScorePredictor",
       "topics": [
+        "hyperparameter-tuning",
         "machine-learning",
         "mlops",
-        "hyperparameter-tuning"
+        "airflow",
+        "docker",
+        "education",
+        "explainable-ai",
+        "fastapi",
+        "kubernetes",
+        "lightgbm",
+        "mlflow",
+        "optuna",
+        "shap",
+        "xgboost"
       ],
-      "kind": "ML pipeline",
-      "text": "Predicts student exam scores, with hyperparameter tuning, model management and deployment."
+      "kind": "MLOps · XGBoost",
+      "text": "Early-warning model for student failure: tuned XGBoost/LightGBM with SHAP reasons, fairness audit, MLflow registry, Airflow retraining and a FastAPI service."
     },
     {
       "name": "Hand2CursorTech",
       "url": "https://github.com/swamilalit/Hand2CursorTech",
       "topics": [
         "computer-vision",
-        "opencv",
-        "mediapipe",
         "gesture-recognition",
-        "python"
+        "mediapipe",
+        "opencv",
+        "python",
+        "hand-tracking",
+        "human-computer-interaction"
       ],
       "kind": "Computer vision",
-      "text": "Moves the mouse cursor with hand gestures in real time, using OpenCV and MediaPipe."
+      "text": "Control the mouse with hand gestures from a webcam: MediaPipe hand landmarks, debounced gesture recognition, One Euro smoothing and edge-triggered clicks."
     },
     {
       "name": "Speech2Math",
       "url": "https://github.com/swamilalit/Speech2Math",
       "topics": [
+        "python",
         "speech-recognition",
         "streamlit",
-        "python"
+        "accessibility",
+        "docker",
+        "mathematics",
+        "nlp",
+        "speech-to-text"
       ],
       "kind": "Speech · Streamlit",
-      "text": "Turns spoken maths (integrals, derivatives) into symbolic equations, with a Streamlit UI."
+      "text": "Say an equation, get the symbols: speech recognition plus a tested parser for spoken maths (powers, nPr, nCr, integrals, Greek letters), as a Streamlit app."
     },
     {
       "name": "PastaIQ-TypeDetection",
       "url": "https://github.com/swamilalit/PastaIQ-TypeDetection",
       "topics": [
+        "computer-vision",
         "deep-learning",
         "image-classification",
-        "computer-vision"
+        "docker",
+        "fastai",
+        "gradio",
+        "onnx",
+        "onnxruntime",
+        "pytorch",
+        "resnet"
       ],
-      "kind": "Deep learning",
-      "text": "Image classifier that tells pasta types apart."
+      "kind": "Computer vision · ONNX",
+      "text": "Identify 20 pasta types from a photo: ResNet34 (85.6% top-1, 97.3% top-3), converted to ONNX with verified parity, served as a Gradio app on CPU."
     },
     {
       "name": "PathfinderRL",
       "url": "https://github.com/swamilalit/PathfinderRL",
       "topics": [
-        "reinforcement-learning",
         "q-learning",
-        "sarsa"
+        "reinforcement-learning",
+        "sarsa",
+        "numpy",
+        "python",
+        "reward-hacking",
+        "value-iteration"
       ],
       "kind": "Reinforcement learning",
-      "text": "SARSA and Q-learning agents navigating a grid world while avoiding obstacles."
+      "text": "SARSA vs Q-learning scored against the exact optimum from value iteration, including a reward-hacking bug found and fixed in the original environment."
     }
   ],
   "education": {

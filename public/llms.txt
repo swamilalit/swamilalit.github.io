@@ -63,14 +63,14 @@ Last updated: 2026-12-12. Canonical profile: https://swamilalit.github.io/
 - Now: analytics and risk modeling for a SAR 450M+ B2B lending portfolio across 300+ SMEs (SILQ Finance)
 
 ## Open-source projects
-- [RAGforRecruiter](https://github.com/swamilalit/RAGforRecruiter) (LLM · RAG): Retrieval-augmented generation app that lets recruiters chat with applicants' resumes.
-- [TravelReviewSentiment](https://github.com/swamilalit/TravelReviewSentiment) (NLP · PyTorch): End-to-end sentiment classifier for TripAdvisor reviews, fine-tuned on DistilBERT.
-- [TopBitesDiscoverer](https://github.com/swamilalit/TopBitesDiscoverer) (Recommender): Web app that recommends top-rated dishes from reviews, wishlists and price per person.
-- [AcademicScorePredictor](https://github.com/swamilalit/AcademicScorePredictor) (ML pipeline): Predicts student exam scores, with hyperparameter tuning, model management and deployment.
-- [Hand2CursorTech](https://github.com/swamilalit/Hand2CursorTech) (Computer vision): Moves the mouse cursor with hand gestures in real time, using OpenCV and MediaPipe.
-- [Speech2Math](https://github.com/swamilalit/Speech2Math) (Speech · Streamlit): Turns spoken maths (integrals, derivatives) into symbolic equations, with a Streamlit UI.
-- [PastaIQ-TypeDetection](https://github.com/swamilalit/PastaIQ-TypeDetection) (Deep learning): Image classifier that tells pasta types apart.
-- [PathfinderRL](https://github.com/swamilalit/PathfinderRL) (Reinforcement learning): SARSA and Q-learning agents navigating a grid world while avoiding obstacles.
+- [RAGforRecruiter](https://github.com/swamilalit/RAGforRecruiter) (LLM · RAG): Chat with resumes: hybrid BM25 + embedding retrieval and Claude answers that cite the resume lines they used. Benchmarked on 64 labeled queries.
+- [TravelReviewSentiment](https://github.com/swamilalit/TravelReviewSentiment) (NLP · PyTorch): Flag negative hotel reviews: fine-tuned DistilBERT vs TF-IDF on 18k TripAdvisor reviews, served with FastAPI, Docker and Kubernetes, with drift monitoring.
+- [TopBitesDiscoverer](https://github.com/swamilalit/TopBitesDiscoverer) (Recommender): Where to eat and what to order: Bayesian top-rated ranking in SQL, EASE recommendations and dish mining on 333k Google reviews, served with FastAPI and Streamlit.
+- [AcademicScorePredictor](https://github.com/swamilalit/AcademicScorePredictor) (MLOps · XGBoost): Early-warning model for student failure: tuned XGBoost/LightGBM with SHAP reasons, fairness audit, MLflow registry, Airflow retraining and a FastAPI service.
+- [Hand2CursorTech](https://github.com/swamilalit/Hand2CursorTech) (Computer vision): Control the mouse with hand gestures from a webcam: MediaPipe hand landmarks, debounced gesture recognition, One Euro smoothing and edge-triggered clicks.
+- [Speech2Math](https://github.com/swamilalit/Speech2Math) (Speech · Streamlit): Say an equation, get the symbols: speech recognition plus a tested parser for spoken maths (powers, nPr, nCr, integrals, Greek letters), as a Streamlit app.
+- [PastaIQ-TypeDetection](https://github.com/swamilalit/PastaIQ-TypeDetection) (Computer vision · ONNX): Identify 20 pasta types from a photo: ResNet34 (85.6% top-1, 97.3% top-3), converted to ONNX with verified parity, served as a Gradio app on CPU.
+- [PathfinderRL](https://github.com/swamilalit/PathfinderRL) (Reinforcement learning): SARSA vs Q-learning scored against the exact optimum from value iteration, including a reward-hacking bug found and fixed in the original environment.
 
 ## Questions and answers
 ### Who is Lalit Swami?
