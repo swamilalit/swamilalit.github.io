@@ -24,7 +24,7 @@ const jsonLd = {
       url: i.website,
       name: d.page_title,
       isPartOf: { '@id': `${i.website}#website` },
-      dateModified: profile.updated,
+      dateModified: `${profile.updated}T00:00:00+04:00`, // Google wants a full datetime with zone (Dubai, UTC+4)
       inLanguage: 'en',
       mainEntity: { '@id': person },
       about: { '@id': person },
