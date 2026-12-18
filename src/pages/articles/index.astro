@@ -17,15 +17,14 @@ const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
   noindex={articles.length === 0}>
   <SiteHeader />
   <main id="main" class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-    <p class="eyebrow">Articles</p>
-    <h1 class="section-title mt-2">Notes from production ML and GenAI</h1>
+    <h1 class="section-title">Notes from production ML and GenAI</h1>
     {articles.length === 0
       ? <p class="mt-6 text-muted">Nothing here yet. <a href="/" class="link">Back to the profile</a>.</p>
       : (
         <ol class="mt-10 divide-y divide-line border-y border-line">
           {articles.map((a) => (
             <li class="py-6">
-              <p class="font-mono text-xs text-muted">{day(a.data.published)}</p>
+              <p class="num text-sm text-muted">{day(a.data.published)}</p>
               <a href={`/articles/${a.id}/`} class="mt-1 block text-lg font-semibold text-ink no-underline hover:underline">{a.data.title}</a>
               <p class="mt-1 text-muted">{a.data.description}</p>
             </li>

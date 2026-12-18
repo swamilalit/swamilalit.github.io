@@ -36,9 +36,9 @@ const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
     <a href="/articles/" class="no-print inline-flex items-center gap-1.5 text-sm text-muted no-underline hover:text-ink">
       <Icon name="back" class="size-4" /> All articles
     </a>
-    <p class="eyebrow mt-8">{day(a.data.published)}{a.data.tags.length > 0 && ` · ${a.data.tags.join(' · ')}`}</p>
-    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-5xl">{a.data.title}</h1>
+    <h1 class="mt-8 text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-[2.75rem] sm:leading-tight">{a.data.title}</h1>
     <p class="mt-5 text-lg text-muted">{a.data.description}</p>
+    <p class="eyebrow num mt-4">{day(a.data.published)}{a.data.tags.length > 0 && ` · ${a.data.tags.join(' · ')}`}</p>
     <article class="prose mt-10">
       <Content />
     </article>

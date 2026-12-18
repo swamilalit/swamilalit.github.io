@@ -33,13 +33,16 @@ const others = view.case_studies.filter((o) => o.slug !== c.slug);
       <Icon name="back" class="size-4" /> {c.company} on the profile
     </a>
     {c.draft && <p class="mt-6 rounded-lg border border-dashed border-accent px-3 py-2 text-sm text-accent">Draft preview: not published.</p>}
-    <p class="eyebrow mt-8">Case study · {c.company} · {c.dates}</p>
-    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-5xl">{c.title}</h1>
+    <h1 class="mt-8 text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-[2.75rem] sm:leading-tight">{c.title}</h1>
     <p class="mt-5 text-lg text-muted sm:text-xl" set:html={c.summary_html} />
-    <p class="mt-4 text-sm text-muted">My role: <span class="text-ink">{c.role}</span></p>
+    <dl class="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-[auto_auto_1fr]">
+      <div><dt class="text-muted">Company</dt><dd class="text-ink">{c.company}</dd></div>
+      <div><dt class="text-muted">When</dt><dd class="num text-ink">{c.dates}</dd></div>
+      <div><dt class="text-muted">My role</dt><dd class="text-ink">{c.role}</dd></div>
+    </dl>
 
-    <section aria-labelledby="results" class="card mt-10 p-6">
-      <h2 id="results" class="eyebrow">Results</h2>
+    <section aria-labelledby="results" class="mt-10 border-y border-line py-6">
+      <h2 id="results" class="font-semibold text-ink">Results</h2>
       <ul class="mt-4 grid gap-3 sm:grid-cols-2">
         {c.results_html.map((r) => <li class="text-ink" set:html={r} />)}
       </ul>
@@ -54,8 +57,8 @@ const others = view.case_studies.filter((o) => o.slug !== c.slug);
       <h2 id="approach" class="section-title">What I built</h2>
       <ol class="mt-4 space-y-3">
         {c.approach_html.map((a, n) => (
-          <li class="grid grid-cols-[2rem_1fr] gap-2">
-            <span class="font-mono text-xs leading-7 text-muted">0{n + 1}</span>
+          <li class="grid grid-cols-[1.5rem_1fr] gap-2">
+            <span class="num text-sm leading-relaxed text-muted">{n + 1}.</span>
             <span class="text-muted" set:html={a} />
           </li>
         ))}
@@ -69,12 +72,12 @@ const others = view.case_studies.filter((o) => o.slug !== c.slug);
 
     <section class="no-print mt-16 border-t border-line pt-10">
       <p class="text-muted">Questions about this project?</p>
-      <a href={`mailto:${i.email}?subject=${encodeURIComponent(c.title)}`} class="mt-4 inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper no-underline transition-opacity hover:opacity-85">
+      <a href={`mailto:${i.email}?subject=${encodeURIComponent(c.title)}`} class="btn-primary mt-4">
         <Icon name="mail" /> Email {i.name.split(' ')[0]}
       </a>
       {others.length > 0 && (
         <div class="mt-12">
-          <p class="eyebrow">More case studies</p>
+          <h2 class="font-semibold text-ink">More case studies</h2>
           <ul class="mt-4 space-y-2">
             {others.map((o) => <li><a href={o.url} class="link">{o.title}</a> <span class="text-sm text-muted">· {o.company}</span></li>)}
           </ul>

@@ -42,7 +42,7 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/,
         <div class="mt-4 break-inside-avoid">
           <p class="flex flex-wrap justify-between gap-x-4 text-sm">
             <span><span class="font-semibold text-ink">{r.title}</span> · <span class="text-ink">{r.company}</span>, {r.city}</span>
-            <span class="font-mono text-xs text-muted">{r.dates}</span>
+            <span class="num text-xs text-muted">{r.dates}</span>
           </p>
           <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm text-muted marker:text-line">
             {r.bullets.map(({ label, html }) => <li><span class="text-ink">{label}:</span> <span set:html={html} /></li>)}

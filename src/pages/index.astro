@@ -7,101 +7,84 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { view as v } from '../lib/profile';
 
 const { identity: i, hero, education: e } = v;
-const button = 'inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium no-underline transition-colors';
-const secondary = `${button} border border-line bg-card text-ink hover:border-muted`;
 ---
 <Base type="ProfilePage" nodes={[{ '@id': `${i.website}#faq`, ...v.schema.faq }]}>
   <SiteHeader home />
 
   <main id="main" class="mx-auto max-w-5xl px-5 sm:px-8">
-    <!-- Hero -->
-    <section id="top" class="grid gap-12 pb-16 pt-16 sm:pt-24 lg:grid-cols-[1fr_20rem] lg:items-end">
+    <!-- Hero: who, then the work. One primary action; everything else is a quiet link. -->
+    <section id="top" class="grid gap-10 pb-14 pt-14 sm:pt-24 lg:grid-cols-[1fr_17rem] lg:gap-16">
       <div>
-        <p class="eyebrow flex items-center gap-2"><Icon name="pin" class="size-3.5" /> {i.title} · {i.city}, UAE</p>
-        <h1 class="mt-5 text-4xl font-semibold tracking-tight text-ink sm:text-6xl">{i.name}</h1>
+        <div class="flex items-center gap-4">
+          {i.photo && <img src={i.photo} alt={i.name} width="64" height="64" class="size-16 shrink-0 rounded-full object-cover lg:hidden" />}
+          <h1 class="text-4xl font-semibold tracking-[-0.025em] text-ink sm:text-[3.5rem] sm:leading-[1.05]">{i.name}</h1>
+        </div>
         <!-- The 10-second scan: who, where, how long, what in -->
-        <p class="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-base text-muted sm:text-lg">
-          <span><span class="font-medium text-ink">{hero.role}</span> at <span class="font-medium text-ink">{hero.company}</span></span>
-          <span aria-hidden="true">·</span><span>{hero.city}</span>
+        <p class="mt-4 flex flex-wrap gap-x-2.5 gap-y-1 text-muted sm:text-lg">
+          <span class="basis-full sm:basis-auto"><span class="font-medium text-ink">{hero.role}</span> at <span class="font-medium text-ink">{hero.company}</span></span>
+          <span aria-hidden="true" class="hidden sm:inline">·</span><span>{hero.city}</span>
           <span aria-hidden="true">·</span><span>{hero.experience}</span>
           <span aria-hidden="true">·</span><span>{hero.education}</span>
         </p>
-        <p class="mt-6 max-w-2xl text-xl leading-snug text-ink sm:text-2xl">{hero.hook}</p>
-        <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Focus areas">
-          {hero.focus_areas.map((f) => <li class="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">{f}</li>)}
-        </ul>
-        <p class="mt-5 max-w-2xl text-muted" set:html={hero.about_html} />
-        <div class="no-print mt-8 flex flex-wrap items-center gap-3">
-          <a href={`mailto:${i.email}`} class="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper no-underline transition-opacity hover:opacity-85">
-            <Icon name="mail" /> Email me
-          </a>
-          <a href={i.linkedin} rel="me" class={secondary}>
-            <Icon name="linkedin" class="size-3.5" /> LinkedIn
-          </a>
-          <a href={i.github} rel="me" class={secondary}>
-            <Icon name="github" class="size-4" /> GitHub
-          </a>
-          <a href={v.site.vcard} download class={secondary} title="Name, title, email, LinkedIn and website as a contact card">
-            <Icon name="contact" /> Save contact
-          </a>
-          <a href="/summary/" class={secondary} title="The profile on one printable page">
-            <Icon name="file" /> Printable summary
-          </a>
+        <p class="mt-8 max-w-[40ch] text-xl leading-snug text-ink sm:text-[1.625rem]">{hero.hook}</p>
+        <p class="mt-6 max-w-[65ch] text-muted" set:html={hero.about_html} />
+        <div class="no-print mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href={`mailto:${i.email}`} class="btn-primary"><Icon name="mail" /> Email me</a>
+          <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm" aria-label="Elsewhere">
+            <li><a href={i.linkedin} rel="me" class="inline-flex min-h-6 items-center gap-2 text-ink no-underline hover:text-accent"><Icon name="linkedin" class="size-3.5" /> LinkedIn</a></li>
+            <li><a href={i.github} rel="me" class="inline-flex min-h-6 items-center gap-2 text-ink no-underline hover:text-accent"><Icon name="github" /> GitHub</a></li>
+            <li><a href={v.site.vcard} download class="inline-flex min-h-6 items-center gap-2 text-ink no-underline hover:text-accent" title="Name, title, email, LinkedIn and website as a contact card"><Icon name="contact" /> Save contact</a></li>
+            <li><a href="/summary/" class="inline-flex min-h-6 items-center gap-2 text-ink no-underline hover:text-accent" title="The profile on one printable page"><Icon name="file" /> Printable summary</a></li>
+          </ul>
         </div>
       </div>
 
-      <aside aria-label="Currently" class="card p-6">
-        <div class="flex items-center gap-4">
-          {i.photo
-            ? <img src={i.photo} alt={i.name} width="96" height="96" class="size-24 shrink-0 rounded-full object-cover ring-2 ring-line" />
-            : <div class="grid size-14 place-items-center rounded-full bg-accent-soft font-semibold text-accent" aria-hidden="true">{i.initials}</div>}
-          <div>
-            <p class="font-medium text-ink">{hero.role}</p>
-            <p class="text-sm text-muted">{hero.company} · since {hero.since}</p>
-          </div>
-        </div>
-        <p class="mt-5 text-sm text-muted" set:html={hero.focus_html} />
-        <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-5 text-sm">
-          <div><dt class="text-muted">Experience</dt><dd class="font-medium text-ink">{hero.experience}</dd></div>
-          <div><dt class="text-muted">Education</dt><dd class="font-medium text-ink">{hero.education}</dd></div>
-          <div class="col-span-2"><dt class="text-muted">Industries</dt><dd class="font-medium text-ink">{hero.industries}</dd></div>
+      <aside aria-label="Currently" class="text-sm lg:border-l lg:border-line lg:pl-8">
+        {i.photo
+          ? <img src={i.photo} alt="" width="272" height="272" class="hidden aspect-square w-full rounded-xl object-cover lg:block" />
+          : <div class="hidden size-16 place-items-center rounded-full bg-accent-soft text-lg font-semibold text-accent lg:grid" aria-hidden="true">{i.initials}</div>}
+        <p class="eyebrow lg:mt-6">Currently</p>
+        <p class="mt-1 font-medium text-ink">{hero.role}, {hero.company}</p>
+        <p class="text-muted">since {hero.since}</p>
+        <p class="mt-3 text-muted" set:html={hero.focus_html} />
+        <dl class="mt-5 space-y-3 border-t border-line pt-5">
+          <div><dt class="text-muted">Industries</dt><dd class="text-ink">{hero.industries}</dd></div>
+          <div><dt class="text-muted">Focus</dt><dd class="text-ink">{hero.focus_areas.join(', ')}</dd></div>
         </dl>
       </aside>
     </section>
 
-    <!-- Impact numbers -->
-    <section aria-label="Impact in numbers" class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+    <!-- Impact numbers: a ledger, tabular figures, one rule above each -->
+    <section aria-label="Impact in numbers" class="grid grid-cols-2 gap-x-6 md:grid-cols-4 md:gap-x-8">
       {v.stats.map(({ value, label }) => (
-        <div class="bg-card p-5 sm:p-6">
-          <p class="font-mono text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{value}</p>
-          <p class="mt-1 text-sm text-muted">{label}</p>
+        <div class="border-t border-ink/80 pb-2 pt-4 dark:border-line">
+          <p class="num text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl">{value}</p>
+          <p class="mt-2 max-w-[24ch] text-sm text-muted">{label}</p>
         </div>
       ))}
     </section>
 
     <!-- How I work -->
-    <section aria-labelledby="how-title" class="py-16 sm:py-20">
-      <p class="eyebrow">How I work</p>
-      <h2 id="how-title" class="sr-only">How I work</h2>
-      <ol class="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-        {v.principles.map(({ head, text }, n) => (
-          <li>
-            <p class="font-mono text-xs text-muted">0{n + 1}</p>
-            <h3 class="mt-2 font-semibold text-ink">{head}</h3>
-            <p class="mt-2 text-sm text-muted">{text}</p>
+    <section aria-labelledby="how-title" class="py-16 sm:py-24">
+      <h2 id="how-title" class="section-title">How I work</h2>
+      <ul class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        {v.principles.map(({ head, text }) => (
+          <li class="max-w-[52ch]">
+            <h3 class="font-semibold text-ink">{head}</h3>
+            <p class="mt-2 text-muted">{text}</p>
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
 
     <!-- Experience -->
-    <Section id="experience" eyebrow="Experience" title="What I've built, and what it changed"
+    <Section id="experience" title="What I've built, and what it changed"
       intro="Every role in full. The resume version is shorter; this is the complete list, with the numbers behind each project.">
       <ol class="space-y-14">
         {v.roles.map((r) => (
           <li id={r.id} class="grid gap-4 md:grid-cols-[13rem_1fr] md:gap-10">
             <div class="md:sticky md:top-24 md:self-start">
-              <p class="font-mono text-xs text-muted">{r.dates}</p>
+              <p class="num text-sm text-muted">{r.dates}</p>
               <p class="mt-1 text-lg font-semibold text-ink">
                 {r.company_url ? <a href={r.company_url} class="link no-underline hover:underline">{r.company}</a> : r.company}
               </p>
@@ -111,27 +94,27 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
               <h3 class="text-lg font-semibold text-ink">{r.title}</h3>
               <p class="mt-1 text-muted">{r.summary}</p>
               {r.recognition && (
-                <p class="mt-3 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+                <p class="mt-3 inline-flex items-center gap-2 text-sm text-accent">
                   <Icon name="award" class="size-3.5" /> {r.recognition}
                 </p>
               )}
               <ul class="mt-5 space-y-3">
                 {r.bullets.map(({ label, html }) => (
-                  <li class="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-accent">
+                  <li class="relative pl-5 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-ink/60">
                     <span class="font-medium text-ink">{label}.</span> <span class="text-muted" set:html={html} />
                   </li>
                 ))}
               </ul>
               {r.more.length > 0 && (
                 <details class="group mt-4">
-                  <summary class="no-print inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-accent [&::-webkit-details-marker]:hidden">
+                  <summary class="no-print inline-flex min-h-6 list-none items-center gap-1.5 text-sm font-medium text-accent [&::-webkit-details-marker]:hidden">
                     <Icon name="chevron" class="size-4 transition-transform group-open:rotate-180" />
                     <span class="group-open:hidden">{r.more.length} more from this role</span>
                     <span class="hidden group-open:inline">Show less</span>
                   </summary>
                   <ul class="mt-3 space-y-3">
                     {r.more.map(({ label, html }) => (
-                      <li class="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-line">
+                      <li class="relative pl-5 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-muted/50">
                         <span class="font-medium text-ink">{label}.</span> <span class="text-muted" set:html={html} />
                       </li>
                     ))}
@@ -152,13 +135,13 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
 
     <!-- Case studies (only published ones) -->
     {v.case_studies.length > 0 && (
-      <Section id="case-studies" eyebrow="Case studies" title="How the main projects were built"
+      <Section id="case-studies" title="How the main projects were built"
         intro="The problem, the approach and the result, for the work hiring managers ask about most.">
         <ul class="grid gap-4 sm:grid-cols-2">
           {v.case_studies.map((c) => (
             <li>
-              <a href={c.url} class="card group flex h-full flex-col p-6 no-underline transition-colors hover:border-muted">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-accent">{c.company} · {c.dates}</p>
+              <a href={c.url} class="card group flex h-full flex-col p-6 no-underline transition-colors hover:border-ink/40">
+                <p class="eyebrow">{c.company} · {c.dates}</p>
                 <p class="mt-2 flex items-start justify-between gap-2 text-lg font-semibold text-ink">
                   {c.title}
                   <Icon name="arrow" class="mt-1 size-4 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -173,7 +156,7 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
 
     <!-- Testimonials (only quotes shown with the writer's permission) -->
     {v.testimonials.length > 0 && (
-      <Section id="testimonials" eyebrow="Recommendations" title="What colleagues say">
+      <Section id="testimonials" title="What colleagues say">
         <ul class="grid gap-4 lg:grid-cols-2">
           {v.testimonials.map((t) => (
             <li class="card flex flex-col p-6">
@@ -190,18 +173,18 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
     )}
 
     <!-- Projects -->
-    <Section id="projects" eyebrow="Side projects" title="Things I build to learn"
+    <Section id="projects" title="Things I build to learn"
       intro="Open-source projects on GitHub, mostly built to try a technique end to end before using it at work.">
-      <ul class="grid gap-4 sm:grid-cols-2">
+      <ul class="border-t border-line">
         {v.projects.map((pr) => (
-          <li>
-            <a href={pr.url} class="card group flex h-full flex-col p-5 no-underline transition-colors hover:border-muted">
-              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">{pr.kind}</p>
-              <p class="mt-2 flex items-center justify-between gap-2 font-semibold text-ink">
-                {pr.name}
-                <Icon name="arrow" class="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </p>
-              <p class="mt-1.5 text-sm text-muted">{pr.text}</p>
+          <li class="border-b border-line">
+            <a href={pr.url} class="group grid gap-1 py-5 no-underline sm:grid-cols-[13rem_1fr_1rem] sm:gap-10">
+              <span>
+                <span class="block font-medium text-ink underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-accent">{pr.name}</span>
+                <span class="block text-sm text-muted">{pr.kind}</span>
+              </span>
+              <span class="max-w-[65ch] text-sm text-muted">{pr.text}</span>
+              <Icon name="arrow" class="mt-1 hidden size-4 text-muted transition-[color,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent sm:block" />
             </a>
           </li>
         ))}
@@ -210,7 +193,7 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
     </Section>
 
     <!-- Skills -->
-    <Section id="skills" eyebrow="Skills" title="Tools I use day to day"
+    <Section id="skills" title="Tools I use day to day"
       intro="Underlined tools link to where I used them, at work or in an open-source project; hover to see the full list.">
       <dl class="divide-y divide-line border-y border-line">
         {v.skills.map(({ group, items }) => (
@@ -233,10 +216,10 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
     </Section>
 
     <!-- Background -->
-    <Section id="background" eyebrow="Background" title="Education, recognition and certifications">
-      <div class="grid gap-6 lg:grid-cols-2">
-        <div class="card p-6">
-          <p class="font-mono text-xs text-muted">{e.years}</p>
+    <Section id="background" title="Education, recognition and certifications">
+      <div class="grid gap-x-12 gap-y-12 lg:grid-cols-2">
+        <div class="border-t border-line pt-6">
+          <p class="num text-sm text-muted">{e.years}</p>
           <h3 class="mt-1 text-lg font-semibold text-ink">{e.school}</h3>
           <p class="text-muted">{e.degree}; minor in {e.minor}</p>
           <ul class="mt-4 space-y-1 text-sm text-muted">
@@ -251,7 +234,7 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
           </p>
         </div>
 
-        <div class="card p-6">
+        <div class="border-t border-line pt-6">
           <h3 class="font-semibold text-ink">Recognition</h3>
           <ul class="mt-4 space-y-3 text-sm">
             {v.awards.map(({ what, where }) => (
@@ -263,7 +246,7 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
           </ul>
         </div>
 
-        <div class="card p-6 lg:col-span-2">
+        <div class="border-t border-line pt-6 lg:col-span-2">
           <h3 class="font-semibold text-ink">Certifications</h3>
           <ul class="mt-4 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
             {v.certifications.map(({ name, issuer, url }) => (
@@ -278,13 +261,13 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
     </Section>
 
     <!-- Beyond work -->
-    <Section id="beyond" eyebrow="Beyond work" title="Before data science, and outside it"
+    <Section id="beyond" title="Before data science, and outside it"
       intro="At IIT Delhi I spent as much time running clubs, directing plays and teaching as I did in labs.">
       <div class="grid gap-10 lg:grid-cols-2">
         <ol class="space-y-6">
           {v.leadership.map((l) => (
             <li>
-              <p class="font-mono text-xs text-muted">{l.years} · {l.org}</p>
+              <p class="num text-sm text-muted">{l.years} · {l.org}</p>
               <h3 class="mt-1 font-semibold text-ink">{l.role}</h3>
               <p class="mt-1 text-sm text-muted">{l.text}</p>
             </li>
@@ -305,11 +288,11 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
     </Section>
 
     <!-- FAQ (plain answers for search and AI engines) -->
-    <Section id="faq" eyebrow="Quick answers" title="Frequently asked">
+    <Section id="faq" title="Frequently asked">
       <div class="divide-y divide-line border-y border-line">
         {v.faq.map((f) => (
           <details class="group py-4">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink [&::-webkit-details-marker]:hidden">
+            <summary class="flex min-h-6 list-none items-center justify-between gap-4 font-medium text-ink [&::-webkit-details-marker]:hidden">
               {f.q}
               <Icon name="chevron" class="size-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
             </summary>
@@ -320,16 +303,13 @@ const secondary = `${button} border border-line bg-card text-ink hover:border-mu
     </Section>
 
     <!-- Contact -->
-    <section id="contact" aria-labelledby="contact-title" class="scroll-mt-20 border-t border-line py-20 text-center sm:py-28">
-      <p class="eyebrow">Contact</p>
-      <h2 id="contact-title" class="section-title mx-auto mt-3 max-w-xl">Want to talk about ML or GenAI?</h2>
-      <p class="mx-auto mt-4 max-w-lg text-muted">Email is the best way to reach me. I'm happy to talk about ML and GenAI leadership, production systems, or something on this page.</p>
-      <a href={`mailto:${i.email}`} class="mt-8 inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 font-medium text-paper no-underline transition-opacity hover:opacity-85">
-        <Icon name="mail" /> {i.email}
-      </a>
-      <p class="mt-5 text-sm text-muted">
-        or <a href={i.linkedin} class="link">LinkedIn</a> · <a href={i.github} class="link">GitHub</a>
-      </p>
+    <section id="contact" aria-labelledby="contact-title" class="scroll-mt-20 border-t border-line py-16 sm:py-24">
+      <h2 id="contact-title" class="section-title max-w-xl">Want to talk about ML or GenAI?</h2>
+      <p class="mt-3 max-w-lg text-muted">Email is the best way to reach me. I'm happy to talk about ML and GenAI leadership, production systems, or something on this page.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href={`mailto:${i.email}`} class="btn-primary"><Icon name="mail" /> {i.email}</a>
+        <p class="text-sm text-muted">or <a href={i.linkedin} class="link">LinkedIn</a> · <a href={i.github} class="link">GitHub</a></p>
+      </div>
     </section>
   </main>
 

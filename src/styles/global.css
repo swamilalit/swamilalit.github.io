@@ -1,31 +1,37 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/ibm-plex-sans';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Design direction: a quiet report. Hairlines instead of boxes, tabular figures,
+   one family (IBM Plex Sans), neutrals tinted toward the teal accent, and the
+   accent kept for links, focus and the marked impact numbers. */
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --color-paper: #fafaf9;
-  --color-ink: #18181b;
-  --color-muted: #57575f;
-  --color-line: #e4e4e7;
-  --color-card: #ffffff;
-  --color-accent: #0f766e;
-  --color-accent-soft: #ccfbf1;
+  --color-paper: oklch(98.6% 0.003 200);
+  --color-ink: oklch(22% 0.014 225);
+  --color-muted: oklch(46% 0.014 225);
+  --color-line: oklch(90.5% 0.007 210);
+  --color-card: oklch(100% 0 0);
+  --color-accent: oklch(48% 0.085 186);
+  --color-accent-soft: oklch(94% 0.03 186);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dark palette: same names, different values */
+/* Dark palette: same names, designed rather than inverted */
 .dark {
-  --color-paper: #0c0d10;
-  --color-ink: #ececee;
-  --color-muted: #a1a1aa;
-  --color-line: #26272c;
-  --color-card: #131419;
-  --color-accent: #2dd4bf;
-  --color-accent-soft: #134e4a;
+  --color-paper: oklch(17.5% 0.008 225);
+  --color-ink: oklch(94% 0.006 210);
+  --color-muted: oklch(73% 0.012 215);
+  --color-line: oklch(29% 0.01 225);
+  --color-card: oklch(20.5% 0.009 225);
+  --color-accent: oklch(80% 0.1 182);
+  --color-accent-soft: oklch(30% 0.045 186);
 }
 
 @layer base {
@@ -37,20 +43,28 @@
   }
   body {
     @apply bg-paper text-ink font-sans leading-relaxed;
-    font-feature-settings: 'cv11', 'ss01';
   }
+  .dark body { letter-spacing: 0.005em; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd, blockquote { text-wrap: pretty; }
   ::selection { @apply bg-accent-soft; }
   a { @apply underline-offset-4; }
+  a, button, summary, [role='button'] { cursor: pointer; touch-action: manipulation; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-accent rounded-sm; }
 }
 
 @layer components {
-  .metric { @apply font-semibold text-ink; }
-  .eyebrow { @apply font-mono text-xs uppercase tracking-[0.14em] text-accent; }
-  .section-title { @apply text-2xl sm:text-3xl font-semibold tracking-tight text-ink; }
-  .chip { @apply inline-flex items-center rounded-md border border-line bg-card px-2 py-0.5 font-mono text-[11px] text-muted; }
+  /* Marked impact numbers ({$4M+} in profile.toml): weight, not colour, so a bullet with three numbers stays calm */
+  .metric { @apply font-semibold text-ink tabular-nums; }
+  .num { font-variant-numeric: tabular-nums; }
+  /* A quiet label: sentence case, never a kicker above a heading */
+  .eyebrow { @apply text-sm font-medium text-muted; }
+  .section-title { @apply text-2xl sm:text-[1.75rem] font-semibold tracking-[-0.01em] text-ink; }
+  .chip { @apply inline-flex items-center rounded-[5px] border border-line px-2 py-0.5 text-xs text-muted; }
   .link { @apply text-ink underline decoration-line decoration-1 hover:decoration-accent transition-colors; }
-  .card { @apply rounded-2xl border border-line bg-card; }
+  .card { @apply rounded-xl border border-line bg-card; }
+  .btn-primary { @apply inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-medium no-underline transition-[background-color,border-color,color,transform] active:scale-[0.98] bg-ink text-paper hover:bg-ink/85; }
+  .btn-secondary { @apply inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-medium no-underline transition-[background-color,border-color,color,transform] active:scale-[0.98] border border-line bg-card text-ink hover:border-muted; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -8,12 +8,11 @@ const { identity: i } = view;
 <Base path="/404" title={`Page not found | ${i.name}`} description={`This page doesn't exist. ${i.name}'s profile is at ${i.website}`} noindex>
   <SiteHeader />
   <main id="main" class="mx-auto grid min-h-[70vh] max-w-xl place-content-center px-5 text-center">
-    <p class="eyebrow">404</p>
-    <h1 class="section-title mt-3">This page doesn't exist</h1>
+    <h1 class="section-title">This page doesn't exist</h1>
     <p class="mt-4 text-muted">The link may be old. Everything about {i.name}, {i.title} in {i.city}, is on the home page.</p>
     <p class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="/" class="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper no-underline transition-opacity hover:opacity-85">Go to the profile</a>
-      <a href="/#experience" class="inline-flex items-center gap-2 rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-medium text-ink no-underline transition-colors hover:border-muted">See the experience</a>
+      <a href="/" class="btn-primary">Go to the profile</a>
+      <a href="/#experience" class="btn-secondary">See the experience</a>
     </p>
   </main>
 </Base>
