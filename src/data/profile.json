@@ -1,7 +1,9 @@
 {
   "updated": "2026-12-12",
+  "updated_datetime": "2026-12-12T00:00:00+04:00",
   "identity": {
     "name": "Lalit Swami",
+    "given_name": "Lalit",
     "title": "Data Science Lead",
     "city": "Dubai",
     "country": "United Arab Emirates",
@@ -10,7 +12,12 @@
     "github": "https://github.com/swamilalit",
     "website": "https://swamilalit.github.io/",
     "photo": "/headshot.jpg",
-    "initials": "LS"
+    "initials": "LS",
+    "hosts": {
+      "linkedin": "linkedin.com/in/lalit-swami",
+      "github": "github.com/swamilalit",
+      "website": "swamilalit.github.io"
+    }
   },
   "site": {
     "analytics_goatcounter": "swamilalit",
@@ -22,6 +29,7 @@
     "share_title": "Lalit Swami | Data Science Lead, Dubai",
     "share_description": "Data Science Lead in Dubai. 7+ years shipping ML and GenAI systems in FinTech, food tech and ride-hailing. IIT Delhi.",
     "share_image": "https://swamilalit.github.io/og-card.png",
+    "share_image_alt": "Lalit Swami, Data Science Lead, Dubai",
     "given_name": "Lalit",
     "family_name": "Swami"
   },

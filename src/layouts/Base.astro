@@ -54,7 +54,7 @@ const jsonLd = {
       url,
       name: title,
       isPartOf: { '@id': `${site}#website` },
-      dateModified: `${view.updated}T00:00:00+04:00`, // Google wants a full datetime with zone (Dubai, UTC+4)
+      dateModified: view.updated_datetime, // Google wants a full datetime with zone
       inLanguage: 'en',
       ...(isProfile ? { mainEntity: { '@id': schema.person['@id'] } } : {}),
       about: { '@id': schema.person['@id'] },
@@ -89,7 +89,7 @@ const jsonLd = {
     <meta property="og:image" content={h.share_image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={h.share_title.replace(' | ', ', ')} />
+    <meta property="og:image:alt" content={h.share_image_alt} />
     {isProfile && <meta property="profile:first_name" content={h.given_name} />}
     {isProfile && <meta property="profile:last_name" content={h.family_name} />}
     <meta name="twitter:card" content="summary_large_image" />

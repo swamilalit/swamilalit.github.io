@@ -7,7 +7,6 @@ import Icon from '../components/Icon.astro';
 import { view as v } from '../lib/profile';
 
 const { identity: i, hero, education: e } = v;
-const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 <Base path="/summary/" title={`${i.name}, ${i.title}: summary`} description={`${i.name}'s profile on one printable page.`} noindex>
   <div class="no-print sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-md">
@@ -25,9 +24,9 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/,
       <p class="mt-1 text-lg text-ink">{hero.role} · {hero.company} · {hero.city}</p>
       <p class="mt-2 flex flex-wrap gap-x-4 text-sm text-muted">
         <a href={`mailto:${i.email}`} class="link">{i.email}</a>
-        <a href={i.linkedin} class="link">{host(i.linkedin)}</a>
-        <a href={i.github} class="link">{host(i.github)}</a>
-        <a href={i.website} class="link">{host(i.website)}</a>
+        <a href={i.linkedin} class="link">{i.hosts.linkedin}</a>
+        <a href={i.github} class="link">{i.hosts.github}</a>
+        <a href={i.website} class="link">{i.hosts.website}</a>
       </p>
     </header>
 
@@ -78,6 +77,6 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/,
       </dl>
     </section>
 
-    <p class="mt-8 border-t border-line pt-4 text-xs text-muted">Full profile with every project and case study: {host(i.website)} · Updated {v.updated}</p>
+    <p class="mt-8 border-t border-line pt-4 text-xs text-muted">Full profile with every project and case study: {i.hosts.website} · Updated {v.updated}</p>
   </main>
 </Base>

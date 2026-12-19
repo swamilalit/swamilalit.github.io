@@ -23,7 +23,7 @@ const others = view.case_studies.filter((o) => o.slug !== c.slug);
     headline: c.title,
     description: c.summary,
     author: { '@id': schema.person['@id'] },
-    datePublished: `${view.updated}T00:00:00+04:00`,
+    datePublished: view.updated_datetime,
     keywords: c.stack.join(', '),
   }}
 >
@@ -73,7 +73,7 @@ const others = view.case_studies.filter((o) => o.slug !== c.slug);
     <section class="no-print mt-16 border-t border-line pt-10">
       <p class="text-muted">Questions about this project?</p>
       <a href={`mailto:${i.email}?subject=${encodeURIComponent(c.title)}`} class="btn-primary mt-4">
-        <Icon name="mail" /> Email {i.name.split(' ')[0]}
+        <Icon name="mail" /> Email {i.given_name}
       </a>
       {others.length > 0 && (
         <div class="mt-12">
