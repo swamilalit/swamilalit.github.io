@@ -68,10 +68,10 @@ const { identity: i, hero, education: e } = v;
     <section aria-labelledby="how-title" class="py-16 sm:py-24">
       <h2 id="how-title" class="section-title">How I work</h2>
       <ul class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
-        {v.principles.map(({ head, text }) => (
+        {v.principles.map(({ head, html }) => (
           <li class="max-w-[52ch]">
             <h3 class="font-semibold text-ink">{head}</h3>
-            <p class="mt-2 text-muted">{text}</p>
+            <p class="mt-2 text-muted" set:html={html} />
           </li>
         ))}
       </ul>
@@ -91,7 +91,7 @@ const { identity: i, hero, education: e } = v;
               <p class="text-sm text-muted">{r.city}</p>
             </div>
             <div>
-              <h3 class="text-lg font-semibold text-ink">{r.title}</h3>
+              <h3 class="text-lg font-semibold text-ink">{r.title}<span class="sr-only">, {r.company}</span></h3>
               <p class="mt-1 text-muted">{r.summary}</p>
               {r.recognition && (
                 <p class="mt-3 inline-flex items-center gap-2 text-sm text-accent">

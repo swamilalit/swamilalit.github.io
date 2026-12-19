@@ -228,19 +228,19 @@
   "principles": [
     {
       "head": "Start from a number the business already tracks",
-      "text": "Revenue, food waste, approvals, repayments, churn. Every project below is tied to one, and judged by it."
+      "html": "Revenue, food waste, approvals, repayments, churn. Every project below is tied to one, and judged by it."
     },
     {
       "head": "Test it like a credit model",
-      "text": "Out-of-time validation and monitoring after launch (0.83 AUC out-of-time on the BNPL collections model). I hold LLM work to the same bar: RAGforRecruiter is scored on 64 labeled queries."
+      "html": "Out-of-time validation and monitoring after launch (0.83 AUC out-of-time on the BNPL collections model). I hold LLM work to the same bar: <a class=\"link\" href=\"https://github.com/swamilalit/RAGforRecruiter\">RAGforRecruiter</a> is scored on 64 labeled queries."
     },
     {
       "head": "Ship it, then keep it running",
-      "text": "Daily campaign engines, forecasts used by kitchens, pricing live in 7 cities, monitored credit models. Production is where the value is."
+      "html": "Daily campaign engines, forecasts used by kitchens, pricing live in 7 cities, monitored credit models. Production is where the value is."
     },
     {
       "head": "Lead while building",
-      "text": "I'm the technical lead for ML and analytics, guiding 2–3 data team members, and I still write the code."
+      "html": "I'm the technical lead for ML and analytics, guiding 2–3 data team members, and I still write the code."
     }
   ],
   "roles": [
