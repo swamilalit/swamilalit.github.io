@@ -80,7 +80,7 @@ const jsonLd = {
     <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)" />
 
-    <meta property="og:type" content={isProfile ? 'profile' : 'website'} />
+    <meta property="og:type" content={isProfile ? 'profile' : type === 'Article' ? 'article' : 'website'} />
     <meta property="og:site_name" content={i.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={shareTitle} />

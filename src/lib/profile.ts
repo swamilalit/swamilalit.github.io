@@ -22,6 +22,9 @@ export interface CaseStudy {
   draft: boolean;
 }
 
+/** A project write-up (/projects/<slug>/). */
+export type ProjectPage = (typeof data.project_pages)[number];
+
 /** A recommendation shown with the writer's permission. */
 export interface Testimonial {
   quote: string;

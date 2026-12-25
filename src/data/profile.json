@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12",
-  "updated_datetime": "2026-12-12T00:00:00+04:00",
+  "updated": "2026-12-25",
+  "updated_datetime": "2026-12-25T00:00:00+04:00",
   "identity": {
     "name": "Lalit Swami",
     "given_name": "Lalit",
@@ -492,49 +492,469 @@
       "name": "RAGforRecruiter",
       "url": "https://github.com/swamilalit/RAGforRecruiter",
       "kind": "LLM · RAG",
-      "text": "Chat with resumes: hybrid BM25 + embedding retrieval and Claude answers that cite the resume lines they used. Benchmarked on 64 labeled queries."
+      "text": "Chat with resumes: hybrid BM25 + embedding retrieval and Claude answers that cite the resume lines they used. Benchmarked on 64 labeled queries.",
+      "page": "/projects/hybrid-search-rag-benchmark/"
     },
     {
       "name": "TravelReviewSentiment",
       "url": "https://github.com/swamilalit/TravelReviewSentiment",
       "kind": "NLP · PyTorch",
-      "text": "Flag negative hotel reviews: fine-tuned DistilBERT vs TF-IDF on 18k TripAdvisor reviews, served with FastAPI, Docker and Kubernetes, with drift monitoring."
+      "text": "Flag negative hotel reviews: fine-tuned DistilBERT vs TF-IDF on 18k TripAdvisor reviews, served with FastAPI, Docker and Kubernetes, with drift monitoring.",
+      "page": "/projects/distilbert-vs-tfidf-sentiment/"
     },
     {
       "name": "TopBitesDiscoverer",
       "url": "https://github.com/swamilalit/TopBitesDiscoverer",
       "kind": "Recommender",
-      "text": "Where to eat and what to order: Bayesian top-rated ranking in SQL, EASE recommendations and dish mining on 333k Google reviews, served with FastAPI and Streamlit."
+      "text": "Where to eat and what to order: Bayesian top-rated ranking in SQL, EASE recommendations and dish mining on 333k Google reviews, served with FastAPI and Streamlit.",
+      "page": "/projects/restaurant-recommender-ease/"
     },
     {
       "name": "AcademicScorePredictor",
       "url": "https://github.com/swamilalit/AcademicScorePredictor",
       "kind": "MLOps · XGBoost",
-      "text": "Early-warning model for student failure: tuned XGBoost/LightGBM with SHAP reasons, fairness audit, MLflow registry, Airflow retraining and a FastAPI service."
+      "text": "Early-warning model for student failure: tuned XGBoost/LightGBM with SHAP reasons, fairness audit, MLflow registry, Airflow retraining and a FastAPI service.",
+      "page": "/projects/student-early-warning-model/"
     },
     {
       "name": "Hand2CursorTech",
       "url": "https://github.com/swamilalit/Hand2CursorTech",
       "kind": "Computer vision",
-      "text": "Control the mouse with hand gestures from a webcam: MediaPipe hand landmarks, debounced gesture recognition, One Euro smoothing and edge-triggered clicks."
+      "text": "Control the mouse with hand gestures from a webcam: MediaPipe hand landmarks, debounced gesture recognition, One Euro smoothing and edge-triggered clicks.",
+      "page": ""
     },
     {
       "name": "Speech2Math",
       "url": "https://github.com/swamilalit/Speech2Math",
       "kind": "Speech · Streamlit",
-      "text": "Say an equation, get the symbols: speech recognition plus a tested parser for spoken maths (powers, nPr, nCr, integrals, Greek letters), as a Streamlit app."
+      "text": "Say an equation, get the symbols: speech recognition plus a tested parser for spoken maths (powers, nPr, nCr, integrals, Greek letters), as a Streamlit app.",
+      "page": ""
     },
     {
       "name": "PastaIQ-TypeDetection",
       "url": "https://github.com/swamilalit/PastaIQ-TypeDetection",
       "kind": "Computer vision · ONNX",
-      "text": "Identify 20 pasta types from a photo: ResNet34 (85.6% top-1, 97.3% top-3), converted to ONNX with verified parity, served as a Gradio app on CPU."
+      "text": "Identify 20 pasta types from a photo: ResNet34 (85.6% top-1, 97.3% top-3), converted to ONNX with verified parity, served as a Gradio app on CPU.",
+      "page": ""
     },
     {
       "name": "PathfinderRL",
       "url": "https://github.com/swamilalit/PathfinderRL",
       "kind": "Reinforcement learning",
-      "text": "SARSA vs Q-learning scored against the exact optimum from value iteration, including a reward-hacking bug found and fixed in the original environment."
+      "text": "SARSA vs Q-learning scored against the exact optimum from value iteration, including a reward-hacking bug found and fixed in the original environment.",
+      "page": "/projects/reward-hacking-sarsa-q-learning/"
+    }
+  ],
+  "project_pages": [
+    {
+      "slug": "hybrid-search-rag-benchmark",
+      "url": "/projects/hybrid-search-rag-benchmark/",
+      "name": "RAGforRecruiter",
+      "repo": "https://github.com/swamilalit/RAGforRecruiter",
+      "title": "Hybrid search vs BM25 vs embeddings: a RAG retrieval benchmark",
+      "summary": "BM25, dense embeddings and hybrid search compared on 64 labeled questions over 60 resumes. Hybrid scored best overall: 0.912 nDCG@10.",
+      "published": "2026-12-25T00:00:00+04:00",
+      "answer_html": "Hybrid search beat both of its parts on this benchmark: 0.912 nDCG@10, against 0.883 for BM25 and 0.871 for embeddings alone. Almost all of the gain came from paraphrased questions. For exact keywords, plain BM25 was already as good.",
+      "problem_html": "A recruiter asks for \"container orchestration\" and the resume says \"Kubernetes\". Keyword search misses it, while embeddings can blur exact names and companies. RAGforRecruiter answers questions across a pile of resumes and cites the lines it used, so finding the right resume comes first.",
+      "table": {
+        "caption": "Retrieval quality on 64 labeled questions over 60 resumes",
+        "head": [
+          "Retriever",
+          "Recall@10",
+          "MRR",
+          "nDCG@10",
+          "ms per query"
+        ],
+        "rows": [
+          [
+            "BM25 only",
+            "0.891",
+            "0.915",
+            "0.883",
+            "0.2"
+          ],
+          [
+            "Embeddings only",
+            "0.871",
+            "0.910",
+            "0.871",
+            "16"
+          ],
+          [
+            "Hybrid (RRF)",
+            "0.927",
+            "0.935",
+            "0.912",
+            "14"
+          ]
+        ]
+      },
+      "findings_html": [
+        "On paraphrased questions, hybrid lifted nDCG@10 from 0.501 (BM25) to 0.672.",
+        "On exact keywords, BM25 scored 0.986 and hybrid 0.985, so embeddings added nothing there.",
+        "On compound questions (\"led a team and used PyTorch\"), BM25 won with 0.765 against 0.655 for hybrid. There were only 3 of these, so read it as a warning sign and not a result."
+      ],
+      "decisions": [
+        {
+          "choice": "Reciprocal Rank Fusion to combine the two rankings",
+          "why": "It uses ranks, so BM25 and embedding scores never need calibrating against each other."
+        },
+        {
+          "choice": "Split resumes by section and prefix each chunk with the person's name",
+          "why": "A skills line on its own doesn't say whose skills they are."
+        },
+        {
+          "choice": "At most 2 chunks per candidate, 8 in total",
+          "why": "One long resume can't crowd out everyone else."
+        },
+        {
+          "choice": "Fictional resumes from a seeded generator",
+          "why": "The generator knows every fact it wrote, so each question has an exact answer key and no real person's data is in the repo."
+        }
+      ],
+      "limits_html": [
+        "The benchmark measures retrieval. Answers carry citations, but their faithfulness isn't scored automatically yet.",
+        "Compound questions need two facts from different chunks of one resume. The next step is to split the question and intersect the candidates.",
+        "The index lives in memory. Thousands of resumes would need a vector database."
+      ],
+      "stack": [
+        "Python",
+        "BM25",
+        "bge-small embeddings",
+        "Claude",
+        "Streamlit",
+        "Docker"
+      ]
+    },
+    {
+      "slug": "distilbert-vs-tfidf-sentiment",
+      "url": "/projects/distilbert-vs-tfidf-sentiment/",
+      "name": "TravelReviewSentiment",
+      "repo": "https://github.com/swamilalit/TravelReviewSentiment",
+      "title": "DistilBERT vs TF-IDF for finding negative hotel reviews",
+      "summary": "Fine-tuned DistilBERT against TF-IDF and logistic regression on 18,307 hotel reviews: 1.6 points more complaints caught, at about 85 times the cost.",
+      "published": "2026-12-25T00:00:00+04:00",
+      "answer_html": "Fine-tuned DistilBERT caught 92.9% of complaints and TF-IDF with logistic regression caught 91.3%, at about 85 times less compute per review. If cost matters most, I'd ship TF-IDF. For a ranked queue, the average of the two models was the best choice.",
+      "problem_html": "About 1 in 6 hotel reviews in this data is negative, and those are the ones that need a quick reply. The job is to rank incoming reviews so complaints come first and few are missed. That makes recall and PR-AUC on the negative class more important than accuracy.",
+      "table": {
+        "caption": "Held-out test set of 1,831 reviews, 17.6% negative (TF-IDF timed on CPU, DistilBERT on an M1 GPU)",
+        "head": [
+          "Model",
+          "Accuracy",
+          "Complaints caught",
+          "Negative PR-AUC",
+          "ms per review"
+        ],
+        "rows": [
+          [
+            "TF-IDF + logistic regression",
+            "96.3%",
+            "91.3%",
+            "0.969",
+            "0.1"
+          ],
+          [
+            "DistilBERT, fine-tuned",
+            "96.1%",
+            "92.9%",
+            "0.974",
+            "8.4"
+          ],
+          [
+            "Average of both",
+            "96.5%",
+            "92.6%",
+            "0.977",
+            "both"
+          ]
+        ]
+      },
+      "findings_html": [
+        "The 1.6-point recall gain is about 3 more complaints caught per 1,000 reviews.",
+        "The dataset has most function words stripped out, which removes much of the grammar a transformer relies on. That helps explain why the simple baseline is so hard to beat.",
+        "Truncation wasn't the cause: only 10.3% of reviews are longer than 256 tokens."
+      ],
+      "decisions": [
+        {
+          "choice": "Judge models on complaints caught, not accuracy",
+          "why": "With 17.6% negatives, a model can look accurate and still miss the reviews that matter."
+        },
+        {
+          "choice": "Build the TF-IDF baseline first",
+          "why": "Without it, 96.1% accuracy from DistilBERT would have looked like a win."
+        },
+        {
+          "choice": "Monitor scores and review length with PSI",
+          "why": "Labels for live reviews arrive late or never, so drift has to be caught from what is visible straight away."
+        },
+        {
+          "choice": "Keep the model outside the Docker image",
+          "why": "Shipping a new model version is a config change, not a rebuild."
+        }
+      ],
+      "limits_html": [
+        "The training text is pre-processed, so raw, fully grammatical reviews are slightly out of distribution.",
+        "Sarcasm and mixed reviews are weak spots. 3-star reviews were dropped from training.",
+        "The data is licensed for non-commercial use only."
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "DistilBERT",
+        "scikit-learn",
+        "FastAPI",
+        "Docker",
+        "Kubernetes",
+        "MLflow"
+      ]
+    },
+    {
+      "slug": "restaurant-recommender-ease",
+      "url": "/projects/restaurant-recommender-ease/",
+      "name": "TopBitesDiscoverer",
+      "repo": "https://github.com/swamilalit/TopBitesDiscoverer",
+      "title": "Restaurant recommender: EASE vs item-kNN vs popularity",
+      "summary": "Five recommenders tested on 333,236 Google reviews. EASE found a diner's next liked place 2.4 times as often as popularity did.",
+      "published": "2026-12-25T00:00:00+04:00",
+      "answer_html": "EASE put the place a diner liked next in its top 10 for 8.86% of users, 2.4 times as often as recommending popular places. Item-kNN was effectively tied. The surprise was that the highest-rated places were a worse guess than the most popular ones.",
+      "problem_html": "Star ratings answer the wrong question. A place with three 5-star reviews outranks one with 4.7 from 2,000 people, and highly rated isn't the same as somewhere you would like. TopBitesDiscoverer separates what is reliably good from what suits you, then shows what to order.",
+      "table": {
+        "caption": "Offline test on 20,002 users and 2,753 places in Washington DC",
+        "head": [
+          "Model",
+          "Hit rate @10",
+          "NDCG@10",
+          "Hit rate @20"
+        ],
+        "rows": [
+          [
+            "Random (expected)",
+            "0.36%",
+            "–",
+            "0.73%"
+          ],
+          [
+            "Top-rated (Bayesian)",
+            "0.89%",
+            "0.003",
+            "1.61%"
+          ],
+          [
+            "Popularity",
+            "3.76%",
+            "0.019",
+            "6.09%"
+          ],
+          [
+            "Item-kNN",
+            "8.73%",
+            "0.046",
+            "13.54%"
+          ],
+          [
+            "EASE",
+            "8.86%",
+            "0.046",
+            "13.49%"
+          ]
+        ]
+      },
+      "findings_html": [
+        "Ratings measure quality and history measures taste, so the app keeps them as two views instead of blending them.",
+        "EASE and item-kNN were tied on quality. I served EASE because it has one hyperparameter and scores a whole wishlist with one matrix multiply.",
+        "Dishes mined from positive reviews passed a sanity check: Ben's Chili Bowl came out as chili, half smoke and fries."
+      ],
+      "decisions": [
+        {
+          "choice": "Bayesian average for the top-rated list, with a prior of 20 reviews",
+          "why": "It pulls places with few reviews toward the city average. It's written in SQL."
+        },
+        {
+          "choice": "Hide each user's most recent liked place and predict it",
+          "why": "It mirrors production, where you predict the next visit, and keeps future data out of training."
+        },
+        {
+          "choice": "Never recommend a place the user has already reviewed",
+          "why": "It would raise the hit rate without helping anyone."
+        },
+        {
+          "choice": "Only 4 and 5 star reviews count as liked",
+          "why": "A 1-star visit isn't a vote for more of the same."
+        }
+      ],
+      "limits_html": [
+        "Hit rate on past visits is a proxy. The real test is an A/B test on clicks or bookings.",
+        "Every user and place in the data has at least 10 reviews, which makes the task easier than it is for new users or new places.",
+        "Dish mining is keyword-based and misses dishes outside its vocabulary."
+      ],
+      "stack": [
+        "Python",
+        "SQL",
+        "EASE",
+        "FastAPI",
+        "Streamlit",
+        "Docker"
+      ]
+    },
+    {
+      "slug": "student-early-warning-model",
+      "url": "/projects/student-early-warning-model/",
+      "name": "AcademicScorePredictor",
+      "repo": "https://github.com/swamilalit/AcademicScorePredictor",
+      "title": "Predicting student failure early enough to act on it",
+      "summary": "An early-warning model on 1,044 students: when to predict mattered more than which algorithm. With SHAP reasons and a fairness audit.",
+      "published": "2026-12-25T00:00:00+04:00",
+      "answer_html": "When you predict matters more than which algorithm you use. Adding the first-period grade cut the error from 3.06 to 1.96 grade points, while tuning improved it by only 1 to 5%. At mid-term the model caught 89% of at-risk students, and a flag was right 59% of the time.",
+      "problem_html": "In this public dataset 22% of students fail the course. A prediction only helps if it arrives while a teacher can still step in. The second-period grade predicts the final grade almost perfectly, but it comes too late, so the model never uses it.",
+      "table": {
+        "caption": "Held-out test set of 209 students, grades from 0 to 20",
+        "head": [
+          "Measure",
+          "Start of term",
+          "Mid-term"
+        ],
+        "rows": [
+          [
+            "Error (RMSE, grade points)",
+            "3.06",
+            "1.96"
+          ],
+          [
+            "R²",
+            "0.39",
+            "0.75"
+          ],
+          [
+            "At-risk students caught",
+            "91%",
+            "89%"
+          ],
+          [
+            "Flags that were right",
+            "34%",
+            "59%"
+          ],
+          [
+            "Share of class flagged",
+            "58%",
+            "34%"
+          ]
+        ]
+      },
+      "findings_html": [
+        "At the start of term, catching 91% of at-risk students means flagging 58% of the class. That is good for planning and too broad for one-to-one tutoring.",
+        "At mid-term, similar recall needs only 34% of the class.",
+        "Recall was 91% for female and 87% for male students. With 23 at-risk students in each group, that gap is within noise."
+      ],
+      "decisions": [
+        {
+          "choice": "Leave out the second-period grade",
+          "why": "It would make the model look far more accurate and leave nobody time to act."
+        },
+        {
+          "choice": "Set the flag threshold to maximise F2",
+          "why": "Missing a struggling student costs more than an unneeded check-in."
+        },
+        {
+          "choice": "Return the top three SHAP reasons with every prediction",
+          "why": "A teacher needs to know why a student was flagged."
+        },
+        {
+          "choice": "Promote a retrained model only if it beats the current one on test error",
+          "why": "Retraining on a schedule shouldn't be able to make the live model worse."
+        }
+      ],
+      "limits_html": [
+        "The data covers two schools in one country. Any new school needs re-validation before its flags are trusted.",
+        "5% of students have a final grade of 0 because they left. They stay in, since dropping out is what the system should catch, but they inflate the error.",
+        "A flag is a prompt for a conversation, not a decision about a student."
+      ],
+      "stack": [
+        "Python",
+        "XGBoost",
+        "LightGBM",
+        "Optuna",
+        "SHAP",
+        "MLflow",
+        "Airflow",
+        "FastAPI",
+        "Docker",
+        "Kubernetes"
+      ]
+    },
+    {
+      "slug": "reward-hacking-sarsa-q-learning",
+      "url": "/projects/reward-hacking-sarsa-q-learning/",
+      "name": "PathfinderRL",
+      "repo": "https://github.com/swamilalit/PathfinderRL",
+      "title": "Reward hacking in a grid world, and SARSA vs Q-learning",
+      "summary": "A grid world that paid its agent never to finish, how value iteration exposed it, and why Q-learning reached the optimum when SARSA didn't.",
+      "published": "2026-12-25T00:00:00+04:00",
+      "answer_html": "The first version of this environment paid the agent for never finishing. Solving it exactly with value iteration exposed the loophole. After the fix, Q-learning reached the true optimum on all 20 seeds, while SARSA stopped at 22 out of 27 on every one.",
+      "problem_html": "A robot mower has to cross a 4×4 lawn, collecting batteries and avoiding rocks. In the original design a battery paid out every time the mower stood on it. The best policy was to walk to one battery and push against the fence forever: 235 points in 50 steps, goal never reached.",
+      "table": {
+        "caption": "Return of the learned policy after 3,000 episodes, 20 seeds each",
+        "head": [
+          "Agent",
+          "Final return",
+          "Seeds at the optimum",
+          "Median episodes to stay optimal"
+        ],
+        "rows": [
+          [
+            "Optimal (value iteration)",
+            "27",
+            "–",
+            "–"
+          ],
+          [
+            "Q-learning",
+            "27.0",
+            "20 of 20",
+            "500"
+          ],
+          [
+            "SARSA",
+            "22.0",
+            "0 of 20",
+            "never"
+          ]
+        ]
+      },
+      "findings_html": [
+        "A rising reward curve showed progress toward the loophole, not the goal. Only the exact solution made that visible.",
+        "SARSA wasn't playing safe. With 5% random slips the optimal route still won, 26.4 against 21.5.",
+        "SARSA was slow to converge. Trained about 7 times longer, 6 of 8 seeds reached the optimum."
+      ],
+      "decisions": [
+        {
+          "choice": "Solve the environment exactly before training anything",
+          "why": "Without a known optimum, \"it converged\" says very little."
+        },
+        {
+          "choice": "Let each battery be collected once, and track that in the state",
+          "why": "It matches what a battery is, and removes the loophole at its source."
+        },
+        {
+          "choice": "Run 20 seeds per agent",
+          "why": "One good run can be luck."
+        },
+        {
+          "choice": "Keep the broken version, with a test for it",
+          "why": "The loophole can't come back unnoticed."
+        }
+      ],
+      "limits_html": [
+        "This is a 128-state problem with tabular agents. It shows the failure clearly but says nothing about scale.",
+        "The comparison holds for this training budget and exploration schedule. SARSA did much better with more of both."
+      ],
+      "stack": [
+        "Python",
+        "NumPy",
+        "Q-learning",
+        "SARSA",
+        "Value iteration"
+      ]
     }
   ],
   "skills": [

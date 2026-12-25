@@ -178,12 +178,12 @@ const { identity: i, hero, education: e } = v;
       <ul class="border-t border-line">
         {v.projects.map((pr) => (
           <li class="border-b border-line">
-            <a href={pr.url} class="group grid gap-1 py-5 no-underline sm:grid-cols-[13rem_1fr_1rem] sm:gap-10">
+            <a href={pr.page || pr.url} class="group grid gap-1 py-5 no-underline sm:grid-cols-[13rem_1fr_1rem] sm:gap-10">
               <span>
                 <span class="block font-medium text-ink underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-accent">{pr.name}</span>
                 <span class="block text-sm text-muted">{pr.kind}</span>
               </span>
-              <span class="max-w-[65ch] text-sm text-muted">{pr.text}</span>
+              <span class="max-w-[65ch] text-sm text-muted">{pr.text}{pr.page && <span class="mt-1 block font-medium text-accent">Read the write-up</span>}</span>
               <Icon name="arrow" class="mt-1 hidden size-4 text-muted transition-[color,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent sm:block" />
             </a>
           </li>
