@@ -10,4 +10,4 @@ npm run dev      # http://localhost:4321
 npm run build    # type-check + build to dist/
 ```
 
-Content lives in `src/data/profile.json`, which is generated from a private facts file; edit that, not the page. `public/llms.txt` gives AI answer engines a plain-text version of the profile.
+Content lives in `src/data/profile.json`, which is generated from a private facts file; edit that, not the page. Colours and the font in `src/styles/look.css` are generated the same way. `public/llms.txt` gives AI answer engines a plain-text version of the profile.

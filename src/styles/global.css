@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/ibm-plex-sans';
+@import './look.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -7,31 +8,11 @@
    one family (IBM Plex Sans), neutrals tinted toward the teal accent, and the
    accent kept for links, focus and the marked impact numbers. */
 @theme {
-  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
-
-  --color-paper: oklch(98.6% 0.003 200);
-  --color-ink: oklch(22% 0.014 225);
-  --color-muted: oklch(46% 0.014 225);
-  --color-line: oklch(90.5% 0.007 210);
-  --color-card: oklch(100% 0 0);
-  --color-accent: oklch(48% 0.085 186);
-  --color-accent-soft: oklch(94% 0.03 186);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-duration: 160ms;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Dark palette: same names, designed rather than inverted */
-.dark {
-  --color-paper: oklch(17.5% 0.008 225);
-  --color-ink: oklch(94% 0.006 210);
-  --color-muted: oklch(73% 0.012 215);
-  --color-line: oklch(29% 0.01 225);
-  --color-card: oklch(20.5% 0.009 225);
-  --color-accent: oklch(80% 0.1 182);
-  --color-accent-soft: oklch(30% 0.045 186);
 }
 
 @layer base {
